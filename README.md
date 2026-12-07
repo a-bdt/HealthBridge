@@ -1,0 +1,124 @@
+<div align="center">
+
+<img src="assets/healthbridge-logo.png" alt="HealthBridge Logo" width="180">
+
+# HealthBridge
+
+**Your health. Your data. Your control.**
+
+*Software by ABDT – Lower Bavaria, Germany.*
+
+</div>
+
+---
+
+## Our Vision
+
+Health data is generated across a wide range of applications, systems and devices, particularly through wearables such as smartwatches, fitness trackers and other wearable health sensors.
+
+Yet much of this valuable information remains underutilized because suitable interfaces are missing or existing applications do not fully address their users' needs.
+
+HealthBridge aims to bridge these gaps.
+
+Our goal is to make it as easy and accessible as possible for people to consciously collect, manage and use their personal health data. By doing so, we want to empower them to better understand their health and make informed lifestyle choices based on the insights they gain.
+
+Their data should remain under the control of the people it belongs to.
+
+## Our Name Reflects Our Mission
+
+HealthBridge serves as a bridge between existing health applications, data sources and technologies.
+
+We aim to complement existing systems, not replace them.
+
+Rather than creating another isolated health platform, we build on existing interfaces and established standards.
+
+## Our Guiding Principles
+
+- Privacy by design.
+- Local data processing wherever possible.
+- No proprietary cloud infrastructure for health data.
+- No mandatory registration.
+- No user tracking.
+- No subscriptions.
+- Transparency regarding data sources and processing.
+- Conscious and self-determined use of external data sources and AI services.
+- Simple, practical usability in everyday life.
+
+## A Modular Approach
+
+HealthBridge is being developed as a modular mobile application, bringing different aspects of personal health together within a unified framework over time.
+
+### Nutrition
+
+The nutrition module is the starting point of our development.
+
+Its primary focus is the simple recording of meals, beverages and nutritional values, as well as the structured transfer of this information to existing health systems.
+
+The development scope includes:
+
+- Manual entry of nutritional data.
+- Import of structured nutritional information.
+- Use of AI-generated nutritional information.
+- Integration of food databases such as Open Food Facts.
+- Recording of fluid and caffeine intake.
+- Management of personally recorded data.
+- Integration with the central health data interfaces of the respective mobile platforms.
+
+### Future Perspectives
+
+In the long term, we aim to explore additional areas:
+
+- Laboratory results and medical records.
+- Vaccinations and digital immunization records.
+- Training data, including the capture, import and transfer of externally created workout plans.
+- Additional standardized interfaces and data sources.
+
+Future modules will be evaluated step by step for technical feasibility and practical value.
+
+## Artificial Intelligence as an Optional Bridge
+
+Artificial intelligence offers new opportunities to make previously unstructured information accessible to health applications.
+
+HealthBridge follows a deliberately independent approach: externally generated information can be imported through standardized interfaces, reviewed and processed locally following explicit user confirmation.
+
+Artificial intelligence should be an option, not a requirement.
+
+External AI services are not covered by HealthBridge's local data processing and privacy commitments. Their own privacy policies and data processing practices apply.
+
+## Responsibility and Scope
+
+HealthBridge focuses on collecting, structuring, managing and making health information accessible.
+
+The application does not provide medical diagnoses or treatment recommendations and is not a substitute for professional medical advice.
+
+## Exchange and Collaboration
+
+We welcome constructive dialogue, technical suggestions and collaboration with other developers.
+
+Engaging with developers of existing health applications is particularly important to us.
+
+We believe that collaboration, shared interfaces and established standards can create greater value for users than isolated solutions.
+
+**HealthBridge is designed to complement existing solutions, not to compete with them.**
+
+## Development Status
+
+HealthBridge is currently under active development and internal real-world testing.
+
+Development starts on Android, with a future expansion to iOS envisioned.
+
+Public releases will be announced following appropriate testing and approval.
+
+## Contact and Community
+
+We welcome your interest, suggestions and constructive feedback.
+
+- GitHub: [ABDT](https://github.com/a-bdt)
+- Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
+- Email: [app.healthbridge@gmail.com](mailto:app.healthbridge@gmail.com)
+
+---
+
+**HealthBridge – Software by ABDT**
+
+*Your health. Your data. Your control.*
