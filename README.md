@@ -101,6 +101,10 @@ We believe that collaboration, shared interfaces and established standards can c
 
 **HealthBridge is designed to complement existing solutions, not to compete with them.**
 
+## Integration concepts
+
+[One Ecosystem – Two Bridges](docs/one-ecosystem-two-bridges.md) is a discussion concept about how OpenBridge and HealthBridge could complement each other through OpenVitals and Health Connect.
+
 ## Development Status
 
 HealthBridge is currently under active development and internal real-world testing.
