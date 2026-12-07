@@ -1,0 +1,58 @@
+name: "Integration & Collaboration"
+description: "Propose an integration or developer collaboration."
+body:
+  - type: markdown
+    attributes:
+      value: "HealthBridge serves as a bridge between existing health applications, data sources and technologies. We welcome collaboration with developers who share our interest in complementing existing systems and exploring new opportunities for interoperability.\n\n**Privacy Notice**\n\nThis is a public repository. Do not share personal health data, medical records, credentials or other personally identifiable information. Anonymize screenshots and logs before submitting."
+  - type: textarea
+    id: field_1
+    attributes:
+      label: "Application or Project"
+      description: "Name, description and link to the application or project, if available."
+    validations:
+      required: true
+  - type: textarea
+    id: field_2
+    attributes:
+      label: "Collaboration Objectives"
+      description: "What opportunities for integration or collaboration do you envision?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_3
+    attributes:
+      label: "Data and Interfaces"
+      description: "What data should be exchanged? Which interfaces, data formats or standards are already available?"
+    validations:
+      required: false
+  - type: textarea
+    id: field_4
+    attributes:
+      label: "Technical Considerations"
+      description: "What technical requirements, limitations or dependencies should be considered?"
+    validations:
+      required: false
+  - type: textarea
+    id: field_5
+    attributes:
+      label: "Privacy and Data Processing"
+      description: "What requirements apply regarding local data processing, privacy and user control?"
+    validations:
+      required: false
+  - type: textarea
+    id: field_6
+    attributes:
+      label: "Additional Information"
+      description: "Technical documentation, references or further suggestions."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "**HealthBridge is designed to complement existing solutions, not to compete with them.**"
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: "I have verified that my contribution does not contain personal health data, confidential information or credentials."
+          required: true
