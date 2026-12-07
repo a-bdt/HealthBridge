@@ -1,0 +1,55 @@
+name: "Bug Report"
+description: "Report a reproducible problem with HealthBridge."
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for helping us improve HealthBridge.\n\n**Privacy Notice**\n\nThis is a public repository. Do not share personal health data, medical records, credentials or other personally identifiable information. Anonymize screenshots and logs before submitting."
+  - type: textarea
+    id: field_1
+    attributes:
+      label: "Bug Description"
+      description: "What happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_2
+    attributes:
+      label: "Steps to Reproduce"
+      description: "How can the issue be reproduced?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_3
+    attributes:
+      label: "Expected Behavior"
+      description: "What should have happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_4
+    attributes:
+      label: "Actual Behavior"
+      description: "What actually happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_5
+    attributes:
+      label: "Technical Environment"
+      description: "HealthBridge version, affected module, device, operating system and version, related health applications (if applicable)."
+    validations:
+      required: true
+  - type: textarea
+    id: field_6
+    attributes:
+      label: "Additional Information"
+      description: "Anonymized screenshots, error messages or other relevant information."
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: "I have verified that my report does not contain personal or sensitive data."
+          required: true
