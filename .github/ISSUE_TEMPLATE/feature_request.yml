@@ -1,0 +1,58 @@
+name: "Feature Request"
+description: "Suggest a feature or improvement."
+body:
+  - type: markdown
+    attributes:
+      value: "We welcome ideas that could make HealthBridge even more useful in everyday life.\n\n**Privacy Notice**\n\nThis is a public repository. Do not share personal health data, medical records, credentials or other personally identifiable information. Anonymize screenshots and logs before submitting."
+  - type: textarea
+    id: field_1
+    attributes:
+      label: "Background"
+      description: "What problem or need would you like to address?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_2
+    attributes:
+      label: "Proposed Feature"
+      description: "What feature or improvement would you suggest?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_3
+    attributes:
+      label: "Practical Value"
+      description: "How would this feature improve your everyday experience?"
+    validations:
+      required: true
+  - type: textarea
+    id: field_4
+    attributes:
+      label: "Affected Module"
+      description: "Which area of HealthBridge does your suggestion relate to?"
+    validations:
+      required: false
+  - type: textarea
+    id: field_5
+    attributes:
+      label: "Existing Applications and Interfaces"
+      description: "Are there existing applications, data sources or interfaces that could be used?"
+    validations:
+      required: false
+  - type: textarea
+    id: field_6
+    attributes:
+      label: "Additional Information"
+      description: "Further ideas, examples or alternative approaches."
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: "**Please note:** Submitting a feature request does not imply a commitment to implementation."
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: "I have verified that my contribution does not contain personal or sensitive data."
+          required: true
