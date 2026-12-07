@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HealthBridge" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:alertDialogTheme">@style/Theme.HealthBridge.AlertDialog</item>
+        <item name="android:dialogTheme">@style/Theme.HealthBridge.Dialog</item>
+    </style>
+
+    <style name="Theme.HealthBridge.AlertDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <style name="Theme.HealthBridge.Dialog" parent="android:style/Theme.Material.Light.Dialog">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "schema": "nutrition-bridge/1",
+  "name": "Synthetic example drink",
+  "meal_type": "snack",
+  "water_ml": 250
+}

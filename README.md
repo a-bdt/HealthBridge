@@ -122,3 +122,7 @@ We welcome your interest, suggestions and constructive feedback.
 **HealthBridge – Software by ABDT**
 
 *Your health. Your data. Your control.*
+
+## Android source code
+
+The [Android source](android/) is available under [Apache License 2.0](android/LICENSE). See the [development changelog](CHANGELOG.md) for the history of the internal builds.
