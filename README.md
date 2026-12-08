@@ -12,6 +12,10 @@
 
 ---
 
+## Project overview
+
+[HealthBridge OnePager (English, PDF)](docs/HealthBridge_ORG-005_OnePager_v1.2.2_EN.pdf) — vision, mission and modular capture architecture.
+
 ## Our Vision
 
 Health data is generated across a wide range of applications, systems and devices, particularly through wearables such as smartwatches, fitness trackers and other wearable health sensors.
