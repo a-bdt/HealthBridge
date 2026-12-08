@@ -6,20 +6,18 @@ package de.opennutrition.bridge
 internal const val instagramHandle = "@healthbridge.app"
 internal const val instagramUrl = "https://www.instagram.com/healthbridge.app/"
 
-internal fun legalText(german: Boolean): String {
-    val status = if (german) "Interner Entwurf. Vollständiger Anbietername, Straße und Hausnummer werden vor einer Veröffentlichung ergänzt."
-        else "Internal draft. Full provider name, street and house number will be added before publication."
-    return """
-        $status
+internal fun legalText(german: Boolean): String = """
+    HealthBridge by abdt
 
-        HealthBridge by abdt
-        app.healthbridge@gmail.com
-        +49 151 61440619
-        84137 Vilsbiburg, Germany
+    Andreas Behrendt
+    c/o Autorenglück #99546
+    Albert-Einstein-Straße 47
+    02977 Hoyerswerda
+    ${if (german) "Deutschland" else "Germany"}
 
-        Instagram: $instagramHandle
-    """.trimIndent()
-}
+    app.healthbridge@gmail.com
+    +49 151 61440619
+""".trimIndent()
 
 internal fun privacyText(german: Boolean): String = if (german) """
     Interner Entwurf

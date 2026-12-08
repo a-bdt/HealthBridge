@@ -588,6 +588,9 @@ class MainActivity : ComponentActivity() {
                 setPadding(pad, pad / 2, pad, pad / 2)
                 setBackgroundColor(Color.rgb(236, 247, 245))
             }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = pad })
+            button(this, tr("Impressum", "Legal notice")) {
+                showInformation(tr("Impressum", "Legal notice"), legalText(german))
+            }.isAllCaps = false
             button(this, tr("Quellcode und Lizenz", "Source code and license")) {
                 showInformation(tr("Quellcode und Lizenz", "Source code and license"), sourceLicenseText(german))
             }.isAllCaps = false

@@ -120,6 +120,7 @@ We welcome your interest, suggestions and constructive feedback.
 - GitHub: [ABDT](https://github.com/a-bdt)
 - Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
 - Email: [app.healthbridge@gmail.com](mailto:app.healthbridge@gmail.com)
+- [Impressum / Legal notice](IMPRESSUM.md)
 
 ---
 
