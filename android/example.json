@@ -1,6 +1,1 @@
-{
-  "schema": "nutrition-bridge/1",
-  "name": "Synthetic example drink",
-  "meal_type": "snack",
-  "water_ml": 250
-}
+{"schema":"nutrition-bridge/1","name":"TEST Skyr-Proteinshake","meal_type":"breakfast","energy_kcal":385,"protein_g":48,"carbohydrates_g":32,"fat_g":7,"water_ml":350,"estimated":true}

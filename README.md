@@ -129,4 +129,4 @@ We welcome your interest, suggestions and constructive feedback.
 
 ## Android source code
 
-The [Android source](android/) is available under [Apache License 2.0](android/LICENSE). See the [development changelog](CHANGELOG.md) for the history of the internal builds.
+The original [Android application source and build configuration](android/) for v0.7.2 DEV1, Build 21, are available under the [GNU Affero General Public License, version 3 or later](android/LICENSE). Earlier Apache releases retain their [original license](android/LICENSE-APACHE-2.0). See the [third-party and asset notices](android/THIRD_PARTY_NOTICES.md) for scope and attribution. See the [development changelog](CHANGELOG.md) for the history of the internal builds.

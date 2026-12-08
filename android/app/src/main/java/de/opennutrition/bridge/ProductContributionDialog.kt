@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Andreas Behrendt (abdt)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package de.opennutrition.bridge
 
 import android.app.AlertDialog
@@ -119,10 +122,10 @@ internal class ProductContributionDialog(
             portion.show()
         }
         dialog = AlertDialog.Builder(context)
-            .setTitle(tr("Produkt ergänzen", "Add product"))
+            .setTitle(tr("Produkt bei Open Food Facts eintragen", "Add product to Open Food Facts"))
             .setView(ScrollView(context).apply { addView(body) })
             .setNegativeButton(tr("Schließen", "Close"), null)
-            .setPositiveButton(tr("Einreichung prüfen", "Review contribution"), null)
+            .setPositiveButton(tr("Produkt eintragen", "Add product"), null)
             .create()
         dialog.setOnDismissListener { onClose() }
         dialog.setOnShowListener {
@@ -186,8 +189,34 @@ internal class ProductContributionDialog(
         }
         container.addView(user)
         container.addView(secret)
+        val terms = listOf(
+            tr("Nutzungsbedingungen", "Terms of use") to "https://world.openfoodfacts.org/terms-of-use",
+            tr("Datenschutz", "Privacy") to "https://world.openfoodfacts.org/privacy",
+            tr("Lizenzen", "Licenses") to "https://world.openfoodfacts.org/terms-of-use#licenses",
+        )
+        terms.forEach { (text, url) ->
+            container.addView(Button(context).apply {
+                this.text = text
+                isAllCaps = false
+                setOnClickListener {
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        AlertDialog.Builder(context).setMessage(url)
+                            .setPositiveButton(android.R.string.ok, null).show()
+                    }
+                }
+            })
+        }
+        val consent = android.widget.CheckBox(context).apply {
+            text = tr(
+                "Ich habe die Angaben direkt von der Originalverpackung übernommen und verwende ausschließlich selbst aufgenommene Fotos, für die ich die erforderlichen Rechte habe. Beitrag und Änderungshistorie sind öffentlich und nachvollziehbar. Ich akzeptiere die Nutzungsbedingungen und die unwiderruflichen Lizenzen von Open Food Facts.",
+                "I copied the information directly from the original packaging and use only photos I took and have the necessary rights to share. My contribution and its revision history are public and traceable. I accept the Open Food Facts terms of use and irrevocable licenses.",
+            )
+        }
+        container.addView(consent)
         val confirmation = AlertDialog.Builder(context)
-            .setTitle(tr("Öffentlich beitragen?", "Contribute publicly?"))
+            .setTitle(tr("Freiwillige Produkteinträge", "Voluntary product contributions"))
             .setMessage(tr(
                 "${facts.name} · ${facts.barcode}\nProduktdaten und beide eigenen Fotos werden veröffentlicht (Fotos: CC BY-SA). Deine Mahlzeit bleibt lokal. Die Zugangsdaten gehen nur an Open Food Facts und werden nicht gespeichert.",
                 "${facts.name} · ${facts.barcode}\nProduct data and your two photos will be public (photos: CC BY-SA). Your meal stays on-device. Credentials go only to Open Food Facts and are not saved.",
@@ -196,7 +225,11 @@ internal class ProductContributionDialog(
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(tr("Öffentlich einreichen", "Submit publicly"), null).create()
         confirmation.setOnShowListener {
-            confirmation.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val submitButton = confirmation.getButton(AlertDialog.BUTTON_POSITIVE)
+            submitButton.isEnabled = false
+            consent.setOnCheckedChangeListener { _, checked -> submitButton.isEnabled = checked }
+            submitButton.setOnClickListener {
+                if (!consent.isChecked) return@setOnClickListener
                 val username = user.text.toString().trim()
                 val password = secret.text.toString()
                 if (username.isBlank() || password.isBlank()) {
@@ -219,7 +252,7 @@ internal class ProductContributionDialog(
         scope.launch {
             val result = try {
                 when (OpenFoodFactsContribution.submit(facts, user, secret, front, nutrition)) {
-                    OpenFoodFactsContribution.Result.ACCEPTED -> tr("Beitrag übermittelt.", "Contribution submitted.")
+                    OpenFoodFactsContribution.Result.ACCEPTED -> tr("Produkt erfolgreich eingetragen", "Product successfully added")
                     OpenFoodFactsContribution.Result.ALREADY_EXISTS -> tr("Der Barcode ist bereits gelistet.", "This barcode is already listed.")
                     OpenFoodFactsContribution.Result.PHOTOS_INCOMPLETE -> tr(
                         "Produktdaten gespeichert. Mindestens ein Foto fehlt. Ergänze es in Open Food Facts.",

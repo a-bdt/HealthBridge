@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Andreas Behrendt (abdt)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package de.opennutrition.bridge
 
 import android.app.AlertDialog
@@ -16,9 +19,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.lifecycle.LifecycleCoroutineScope
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -30,6 +30,7 @@ internal class FoodSearchView(
     private val german: Boolean,
     private val review: (FoodProduct, Double) -> Unit,
     private val contribute: (String) -> Unit,
+    private val launchScanner: () -> Unit,
 ) : LinearLayout(context) {
     private val query = EditText(context)
     private val search = Button(context)
@@ -37,7 +38,6 @@ internal class FoodSearchView(
     private val results = LinearLayout(context)
     private var request: Job? = null
     private var thumbnails: Job? = null
-    private var scanning = false
     var queryText: String
         get() = query.text.toString()
         set(value) { query.setText(value) }
@@ -75,7 +75,7 @@ internal class FoodSearchView(
             addView(scan.apply {
                 contentDescription = tr("Barcode scannen", "Scan barcode")
                 setImageResource(R.drawable.ic_barcode)
-                setOnClickListener { scanBarcode() }
+                setOnClickListener { launchScanner() }
             }, LayoutParams(padding * 3, padding * 3))
         })
         addView(search.apply {
@@ -84,8 +84,8 @@ internal class FoodSearchView(
         })
         addView(TextView(context).apply {
             text = tr(
-                "Suche und Produktbilder von Open Food Facts. Produktdaten: ODbL. Fotos: CC BY-SA.",
-                "Search and product photos from Open Food Facts. Data: ODbL. Photos: CC BY-SA.",
+                "Suche und Produktbilder von Open Food Facts. Daten: ODbL 1.0 / DbCL 1.0. Fotos: CC BY-SA 3.0.",
+                "Search and product photos from Open Food Facts. Data: ODbL 1.0 / DbCL 1.0. Photos: CC BY-SA 3.0.",
             )
         })
         addView(results.apply { orientation = VERTICAL })
@@ -99,24 +99,10 @@ internal class FoodSearchView(
         })
     }
 
-    private fun scanBarcode() {
-        if (scanning) return
-        scanning = true
-        val options = GmsBarcodeScannerOptions.Builder()
-            .setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8,
-                Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E, Barcode.FORMAT_ITF)
-            .enableAutoZoom()
-            .build()
-        GmsBarcodeScanning.getClient(context, options).startScan()
-            .addOnSuccessListener { barcode ->
-                val value = barcode.rawValue.orEmpty()
-                if (OpenFoodFacts.isBarcode(value)) queryText = value
-                else message(tr("Kein gültiger Produktbarcode erkannt.", "No valid product barcode detected."))
-            }
-            .addOnFailureListener {
-                message(tr("Scanner nicht verfügbar. Du kannst den Barcode eingeben.", "Scanner unavailable. You can enter the barcode manually."))
-            }
-            .addOnCompleteListener { scanning = false }
+    fun acceptScannedBarcode(value: String) {
+        if (!OpenFoodFacts.isBarcode(value)) return
+        queryText = value
+        find()
     }
 
     private fun find() {
@@ -155,7 +141,7 @@ internal class FoodSearchView(
                 if (OpenFoodFacts.isMissing(barcode)) {
                     message(tr("Dieser Barcode fehlt in Open Food Facts.", "This barcode is missing from Open Food Facts."))
                     results.addView(Button(context).apply {
-                        text = tr("Produkt ergänzen", "Add product")
+                        text = tr("Produkt bei Open Food Facts eintragen", "Add product to Open Food Facts")
                         setOnClickListener { contribute(barcode) }
                     })
                 } else {
@@ -179,6 +165,7 @@ internal class FoodSearchView(
         thumbnails?.cancel()
         message(tr("Suche läuft …", "Searching …"))
         search.isEnabled = false
+        scan.isEnabled = false
         request = scope.launch {
             try {
                 block()
@@ -188,6 +175,7 @@ internal class FoodSearchView(
                 message(tr("Suche fehlgeschlagen. Bitte später erneut versuchen.", "Search failed. Please try again later."))
             } finally {
                 search.isEnabled = true
+                scan.isEnabled = true
             }
         }
     }
@@ -293,6 +281,14 @@ internal class FoodSearchView(
                 "Open Food Facts nutrition values per 100 ${product.unit}."))
             .setView(amount)
             .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton("Open Food Facts") { _, _ ->
+                val url = android.net.Uri.parse("https://world.openfoodfacts.org/product/${product.barcode}")
+                try {
+                    context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, url))
+                } catch (_: android.content.ActivityNotFoundException) {
+                    message(tr("Der Produktlink konnte nicht geöffnet werden.", "Could not open the product link."))
+                }
+            }
             .setPositiveButton(tr("Werte prüfen", "Review values"), null)
             .create()
         dialog.setOnShowListener {

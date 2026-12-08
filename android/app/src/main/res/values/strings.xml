@@ -2,4 +2,8 @@
     <string name="app_name" translatable="false">HealthBridge</string>
     <string name="import_selected_text">Import into HealthBridge</string>
     <color name="launcher_background">#176B70</color>
+    <string name="product_scanner_title">Scan product barcode</string>
+    <string name="product_scanner_hint">Hold the barcode in the camera preview.</string>
+    <string name="product_scanner_light">Light</string>
+    <string name="product_scanner_unavailable">Camera unavailable. You can enter the barcode manually.</string>
 </resources>

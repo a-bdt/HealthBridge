@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Andreas Behrendt (abdt)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package de.opennutrition.bridge
 
 import android.content.Context
@@ -38,6 +41,33 @@ internal class OwnRecordsStore(private val context: Context) {
         }
         return (read(client, NutritionRecord::class, time).map(::nutrition) +
             read(client, HydrationRecord::class, time).map(::hydration)).sortedByDescending { it.time }
+    }
+
+    suspend fun backupRecords(): List<Record> {
+        check(!usesLimitedHistory) { "Full Health Connect history is unavailable." }
+        check(missingReadPermissions().isEmpty()) { "Health Connect read permissions are required." }
+        val time = TimeRangeFilter.before(Instant.now())
+        return read(client, NutritionRecord::class, time) + read(client, HydrationRecord::class, time)
+    }
+
+    data class RestoreResult(val restored: Int, val skipped: Int, val incomplete: Boolean)
+
+    suspend fun restoreRecords(records: List<Record>): RestoreResult {
+        val existing = backupRecords().mapNotNull { it.metadata.clientRecordId }.toSet()
+        val pending = records.filter { it.metadata.clientRecordId !in existing }
+        val skipped = records.size - pending.size
+        var restored = 0
+        for (batch in pending.chunked(100)) {
+            try {
+                client.insertRecords(batch)
+                restored += batch.size
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return RestoreResult(restored, skipped, incomplete = true)
+            }
+        }
+        return RestoreResult(restored, skipped, incomplete = false)
     }
 
     suspend fun delete(entry: OwnEntry) {

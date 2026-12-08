@@ -1,3 +1,7 @@
 <resources>
     <string name="import_selected_text">In HealthBridge importieren</string>
+    <string name="product_scanner_title">Produktbarcode scannen</string>
+    <string name="product_scanner_hint">Halte den Barcode in die Kameravorschau.</string>
+    <string name="product_scanner_light">Licht</string>
+    <string name="product_scanner_unavailable">Kamera nicht verfügbar. Du kannst den Barcode manuell eingeben.</string>
 </resources>

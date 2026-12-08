@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Andreas Behrendt (abdt)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package de.opennutrition.bridge
 
 import android.app.AlertDialog
@@ -88,6 +91,15 @@ class MainActivity : ComponentActivity() {
     private lateinit var aiReturn: LinearLayout
     private var cameraFile: java.io.File? = null
     private val aiPhotos by lazy { java.io.File(cacheDir, "ai-photos") }
+    private val scanProduct = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK && ::foodSearchPreview.isInitialized) {
+            result.data?.getStringExtra(BarcodeScannerActivity.BARCODE)
+                ?.let(foodSearchPreview::acceptScannedBarcode)
+        }
+    }
+
     private val pickAiPhoto = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) prepareAiPhoto(uri)
     }
@@ -97,6 +109,13 @@ class MainActivity : ComponentActivity() {
         if (file != null && success) prepareAiPhoto(aiPhotoUri(file), file) else file?.delete()
     }
     private val aiSession by lazy { getSharedPreferences("ai-return", MODE_PRIVATE) }
+    private val agePreferences by lazy { getSharedPreferences("age-confirmation", MODE_PRIVATE) }
+    private val aiTimer = android.os.Handler(android.os.Looper.getMainLooper())
+    private val aiExpiry = Runnable { clearAiReturn() }
+    private val aiScreenOff = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context, intent: Intent) = clearAiReturn()
+    }
+    private val aiTimeoutMs = 300_000L
     private lateinit var searchBack: Button
     private var searching = false
     private var introduction: IntroductionDialog? = null
@@ -120,6 +139,68 @@ class MainActivity : ComponentActivity() {
     }
     // Both launchers use ComponentActivity's registry without an AndroidX Fragment.
     @android.annotation.SuppressLint("InvalidFragmentVersionForActivityResult")
+    private var pendingBackup: ByteArray? = null
+    private val backupPermissions = registerForActivityResult(PermissionController.createRequestPermissionResultContract()) {
+        showInformation(tr("Health Connect", "Health Connect"),
+            tr("Starte die gewünschte Aktion erneut, sobald die benötigten Rechte erteilt sind.",
+                "Start the action again once the required permissions have been granted."))
+    }
+    private val backupTarget = registerForActivityResult(object :
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json") {
+        override fun createIntent(context: android.content.Context, input: String): Intent =
+            super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+    }) { uri ->
+        val bytes = pendingBackup
+        pendingBackup = null
+        if (uri != null && bytes != null) backupAction {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                requireNotNull(contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+            }
+            showInformation(tr("Sicherung", "Backup"), tr("Sicherung gespeichert.", "Backup saved."))
+        }
+        if (uri != null && bytes == null) backupError()
+    }
+    private val backupSource = registerForActivityResult(object :
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument() {
+        override fun createIntent(context: android.content.Context, input: Array<String>): Intent =
+            super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
+    }) { uri ->
+        if (uri != null && ageConfirmed()) backupAction {
+            val records = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val bytes = requireNotNull(contentResolver.openInputStream(uri)).use { input ->
+                    val output = java.io.ByteArrayOutputStream()
+                    val buffer = ByteArray(8192)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        require(output.size() + count <= OwnRecordsBackup.maxBytes)
+                        output.write(buffer, 0, count)
+                    }
+                    output.toByteArray()
+                }
+                OwnRecordsBackup.decode(bytes, packageName)
+            }
+            AlertDialog.Builder(this).setTitle(tr("Einträge wiederherstellen", "Restore entries"))
+                .setMessage(tr("Datei mit ${records.size} Einträgen. Vorhandene Datensätze werden übersprungen. Nur eine eigene, vertrauenswürdige Sicherung wiederherstellen.",
+                    "File contains ${records.size} entries. Existing records will be skipped. Restore only from your own trusted backup."))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(tr("Wiederherstellen", "Restore")) { _, _ ->
+                    if (ageConfirmed()) backupAction {
+                        val result = writeLock.withLock { OwnRecordsStore(this@MainActivity).restoreRecords(records) }
+                        val counts = tr(
+                            "${result.restored} Einträge wiederhergestellt, ${result.skipped} vorhandene übersprungen.",
+                            "${result.restored} entries restored, ${result.skipped} existing entries skipped.",
+                        )
+                        val retry = if (result.incomplete) tr(
+                            " Die Wiederherstellung wurde unterbrochen. Du kannst dieselbe Sicherung erneut auswählen.",
+                            " Recovery was interrupted. You can select the same backup again.",
+                        ) else ""
+                        showInformation(tr("Wiederherstellung", "Recovery"), counts + retry)
+                    }
+                }.show()
+        }
+    }
+
     private val viewerPermissionRequest =
         registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { viewer.show() }
     private val fields = linkedMapOf<String, EditText>()
@@ -147,6 +228,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        androidx.core.content.ContextCompat.registerReceiver(
+            this, aiScreenOff, android.content.IntentFilter(Intent.ACTION_SCREEN_OFF),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        scheduleAiExpiry()
         cameraFile = savedInstanceState?.getString("aiCameraFile")
             ?.takeIf { it.matches(Regex("""capture-[a-zA-Z0-9._-]+\.jpg""")) }?.let { java.io.File(aiPhotos, it) }
         enableEdgeToEdge()
@@ -156,11 +242,7 @@ class MainActivity : ComponentActivity() {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(247, 250, 249))
             addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(TextView(context).apply {
-                text = "©2026 by abdt"
-                gravity = Gravity.CENTER
-                textSize = 12f
-            }, LinearLayout.LayoutParams(-1, -2))
+            addView(createFooter(), LinearLayout.LayoutParams(-1, -2))
         }
         setContentView(frame)
         val padding = (16 * resources.displayMetrics.density).toInt()
@@ -289,6 +371,11 @@ class MainActivity : ComponentActivity() {
         } else {
             receiveImport(intent)
         }
+        if (intent.action == Intent.ACTION_MAIN && !ageConfirmed() &&
+            agePreferences.getString("declinedVersion", null) != BuildConfig.VERSION_NAME) {
+            requireAdult()
+            return
+        }
         val restoredIntro = savedInstanceState?.getInt("introPage", -1) ?: -1
         if (restoredIntro >= 0) showIntroduction(restoredIntro)
         else if (savedInstanceState == null && intent.action == Intent.ACTION_MAIN && !skipIntroduction() && aiStartedAt() == 0L) showIntroduction()
@@ -335,7 +422,19 @@ class MainActivity : ComponentActivity() {
             setBackgroundResource(backgroundAttribute.resourceId)
             setOnClickListener { showActionMenu() }
         }
-        if (showMenu) header.addView(menuButton, LinearLayout.LayoutParams(target, target))
+        if (showMenu) {
+            header.addView(menuButton, LinearLayout.LayoutParams(target, target))
+            header.addView(View(this).apply { setBackgroundColor(0x55FFFFFF) },
+                LinearLayout.LayoutParams(1, target / 2))
+            header.addView(ImageButton(this).apply {
+                contentDescription = tr("Einstellungen öffnen", "Open settings")
+                setImageResource(R.drawable.ic_settings)
+                val attribute = android.util.TypedValue()
+                theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, attribute, true)
+                setBackgroundResource(attribute.resourceId)
+                setOnClickListener { if (!busy) showSettings() }
+            }, LinearLayout.LayoutParams(target, target))
+        }
         root.addView(header)
     }
 
@@ -344,19 +443,33 @@ class MainActivity : ComponentActivity() {
         val dp = resources.displayMetrics.density
         val list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.WHITE)
+            setPadding(0, (6 * dp).toInt(), 0, (6 * dp).toInt())
         }
-        val popup = PopupWindow(ScrollView(this).apply { addView(list) },
-            minOf((320 * dp).toInt(), root.width), LinearLayout.LayoutParams.WRAP_CONTENT, true).apply {
+        val popup = PopupWindow(ScrollView(this).apply {
+            addView(list)
+            clipToOutline = true
+            background = GradientDrawable().apply {
+                setColor(Color.WHITE)
+                cornerRadius = 16 * dp
+            }
+        }, minOf((320 * dp).toInt(), root.width), LinearLayout.LayoutParams.WRAP_CONTENT, true).apply {
             elevation = 8 * dp
-            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.WHITE))
             isOutsideTouchable = true
         }
-        fun action(label: String, alignEnd: Boolean = false, run: () -> Unit) {
+        fun action(label: String, icon: Int, run: () -> Unit) {
             list.addView(TextView(this).apply {
                 text = label
                 textSize = 16f
-                gravity = Gravity.CENTER_VERTICAL or if (alignEnd) Gravity.END else Gravity.START
+                gravity = Gravity.CENTER_VERTICAL or Gravity.START
+                typeface = Typeface.create("sans-serif-condensed", Typeface.NORMAL)
+                setTextColor(Color.rgb(28, 37, 37))
+                val size = (24 * dp).toInt()
+                val glyph = requireNotNull(getDrawable(icon)).mutate().apply {
+                    setTint(petrol)
+                    setBounds(0, 0, size, size)
+                }
+                setCompoundDrawablesRelative(glyph, null, null, null)
+                compoundDrawablePadding = (12 * dp).toInt()
                 minimumHeight = (48 * dp).toInt()
                 setPaddingRelative((16 * dp).toInt(), (4 * dp).toInt(), (16 * dp).toInt(), (4 * dp).toInt())
                 val attribute = android.util.TypedValue()
@@ -369,27 +482,98 @@ class MainActivity : ComponentActivity() {
                 }
             }, LinearLayout.LayoutParams(-1, -2))
         }
-        action(tr("Mahlzeit mit KI erfassen", "Record a meal with AI"), run = ::shareNutritionPrompt)
-        action(tr("Zwischenablage importieren", "Import from clipboard")) {
-            val clip = getSystemService(ClipboardManager::class.java).primaryClip
-            val text = if (clip != null && clip.itemCount > 0) clip.getItemAt(0).text else null
-            importData(text?.toString().orEmpty())
+        fun section(label: String, divider: Boolean = false) {
+            if (divider) list.addView(View(this).apply {
+                setBackgroundColor(Color.rgb(220, 232, 230))
+            }, LinearLayout.LayoutParams(-1, dp.toInt().coerceAtLeast(1)).apply {
+                marginStart = (16 * dp).toInt()
+                marginEnd = (16 * dp).toInt()
+                topMargin = (6 * dp).toInt()
+            })
+            list.addView(TextView(this).apply {
+                text = label
+                setTextColor(petrol)
+                textSize = 12f
+                typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
+                setAccessibilityHeading(true)
+                setPaddingRelative((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), 0)
+            })
         }
-        action(tr("Manuell erfassen", "Manual entry"), run = ::openManual)
-        action(tr("Eigene Datensätze", "Own records")) { viewer.show() }
-        action(tr("Importhilfe", "Import help")) {
-            AlertDialog.Builder(this).setTitle(tr("Importhilfe", "Import help"))
-                .setMessage(tr("Kopiere die Antwort der KI-App und wähle im Menü „Zwischenablage importieren“. Wenn deine KI-App beim Teilen einen Link erzeugt, kopiere stattdessen den Antworttext. Prüfe Werte und Zeitpunkt vor dem Speichern. Unbekannte Werte bleiben leer.", "Copy the AI response and choose “Import from clipboard”. If the AI app shares a link, copy the response text instead. Review the values and time before saving. Leave unknown values blank."))
-                .setPositiveButton(tr("Schließen", "Close"), null).show()
+        section(tr("NAVIGATION", "NAVIGATION"))
+        action(tr("Startseite", "Home"), R.drawable.ic_nav_home) {
+            if (review.visibility == View.VISIBLE) returnToFoodSearch() else openHome()
         }
-        action("FAQ") { showInformation("FAQ", faqText(german)) }
-        action(tr("Einstellungen", "Settings"), run = ::showSettings)
-        list.addView(View(this).apply { setBackgroundColor(Color.rgb(220, 232, 230)) },
-            LinearLayout.LayoutParams(-1, (dp + 0.5f).toInt()).apply { topMargin = (8 * dp).toInt() })
-        action(tr("Impressum", "Legal notice"), alignEnd = true) { showInformation(tr("Impressum", "Legal notice"), legalText(german)) }
-        action(tr("Datenschutz", "Privacy"), alignEnd = true) { showInformation(tr("Datenschutz", "Privacy"), privacyText(german)) }
-        action(tr("Hinweise", "Important information"), alignEnd = true) { showReleaseInformation() }
+        action(tr("Einträge verwalten", "Manage entries"), R.drawable.ic_nav_entries, run = ::showEntryManagement)
+        action(tr("Einstellungen", "Settings"), R.drawable.ic_settings, run = ::showSettings)
+        section(tr("HILFE & INFORMATION", "HELP & INFORMATION"), divider = true)
+        action(tr("Hilfe & FAQ", "Help & FAQ"), R.drawable.ic_nav_help) {
+            showInformation(tr("Hilfe & FAQ", "Help & FAQ"), faqText(german))
+        }
+        action(tr("Über HealthBridge", "About HealthBridge"), R.drawable.ic_nav_info, run = ::showReleaseInformation)
         popup.showAsDropDown(menuButton, 0, 0, Gravity.END)
+    }
+
+    private fun showEntryManagement() {
+        AlertDialog.Builder(this).setTitle(tr("Einträge verwalten", "Manage entries"))
+            .setItems(arrayOf(tr("Eigene Einträge", "Own entries"), tr("Einträge sichern", "Back up entries"),
+                tr("Einträge wiederherstellen", "Restore entries"))) { _, choice ->
+                when (choice) {
+                    0 -> viewer.show()
+                    1 -> chooseBackup(restore = false)
+                    2 -> if (requireAdult()) chooseBackup(restore = true)
+                }
+            }.setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private fun chooseBackup(restore: Boolean) = backupAction {
+        if (!OwnRecordsStore.isAvailable(this@MainActivity) || OwnRecordsStore.usesLimitedHistory) {
+            showInformation(tr("Sicherung und Wiederherstellung", "Backup and recovery"), tr(
+                "Diese Funktion benötigt Health Connect mit Zugriff auf die vollständige eigene Historie.",
+                "This feature requires Health Connect with access to the full history of the app’s records.",
+            ))
+            return@backupAction
+        }
+        val store = OwnRecordsStore(this@MainActivity)
+        var missing = store.missingReadPermissions()
+        if (restore) {
+            val writes = setOf(HealthPermission.getWritePermission(NutritionRecord::class),
+                HealthPermission.getWritePermission(HydrationRecord::class))
+            val granted = HealthConnectClient.getOrCreate(this@MainActivity)
+                .permissionController.getGrantedPermissions()
+            missing = missing + (writes - granted)
+        }
+        if (missing.isNotEmpty()) {
+            backupPermissions.launch(missing)
+            return@backupAction
+        }
+        if (restore) {
+            backupSource.launch(arrayOf("application/json"))
+        } else {
+            val records = store.backupRecords()
+            pendingBackup = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                OwnRecordsBackup.encode(records, packageName)
+            }
+            backupTarget.launch("HealthBridge-Eintraege.json")
+        }
+    }
+
+    private fun backupAction(work: suspend () -> Unit) {
+        lifecycleScope.launch {
+            try {
+                work()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                backupError()
+            }
+        }
+    }
+
+    private fun backupError() {
+        showInformation(tr("Sicherung und Wiederherstellung", "Backup and recovery"), tr(
+            "Der Vorgang konnte nicht abgeschlossen werden. Prüfe Dateiformat, Größe und Health-Connect-Rechte.",
+            "The operation could not be completed. Check the file format, size, and Health Connect permissions.",
+        ))
     }
 
     private fun showReleaseInformation() {
@@ -404,14 +588,19 @@ class MainActivity : ComponentActivity() {
                 setPadding(pad, pad / 2, pad, pad / 2)
                 setBackgroundColor(Color.rgb(236, 247, 245))
             }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = pad })
+            button(this, tr("Quellcode und Lizenz", "Source code and license")) {
+                showInformation(tr("Quellcode und Lizenz", "Source code and license"), sourceLicenseText(german))
+            }.isAllCaps = false
         }
-        AlertDialog.Builder(this).setTitle(tr("Hinweise", "Important information"))
+        AlertDialog.Builder(this).setTitle(tr("Über HealthBridge", "About HealthBridge"))
             .setView(ScrollView(this).apply { addView(body) })
             .setPositiveButton(tr("Schließen", "Close"), null).show()
     }
 
     private fun addFoodSearchPreview(padding: Int) {
-        foodSearchPreview = FoodSearchView(this, padding, lifecycleScope, german, ::reviewFood, ::contributeProduct)
+        foodSearchPreview = FoodSearchView(this, padding, lifecycleScope, german, ::reviewFood, ::contributeProduct) {
+            scanProduct.launch(Intent(this, BarcodeScannerActivity::class.java))
+        }
         root.addView(foodSearchPreview, LinearLayout.LayoutParams(-1, -2).apply { topMargin = padding })
     }
 
@@ -453,21 +642,34 @@ class MainActivity : ComponentActivity() {
             searching = true
             showStatus("", reveal = true)
         }
-        button(landing, tr("Eigene Einträge →", "Own records →")) { viewer.show() }.isAllCaps = false
+        button(landing, tr("Einträge verwalten", "Manage entries")) { showEntryManagement() }.isAllCaps = false
         landing.addView(TextView(this).apply {
             text = "Your data. Your device. Your choice."
             textSize = 12f
             setTypeface(typeface, Typeface.ITALIC)
             setPadding(padding / 2, 0, 0, 0)
         })
-        landing.addView(Button(this).apply {
+    }
+
+    private fun createFooter(): LinearLayout {
+        val density = resources.displayMetrics.density
+        val padding = (16 * density).toInt()
+        val footer = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        footer.addView(View(this).apply { setBackgroundColor(petrol) },
+            LinearLayout.LayoutParams(-1, (density + 0.5f).toInt().coerceAtLeast(1)))
+        val row = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        row.addView(Button(this).apply {
             text = instagramHandle
             contentDescription = tr("Instagram-Profil $instagramHandle öffnen", "Open Instagram profile $instagramHandle")
             isAllCaps = false
+            gravity = Gravity.START or Gravity.CENTER_VERTICAL
             textSize = 13f
+            setTextColor(Color.BLACK)
             minWidth = 0
             minimumWidth = 0
             setPaddingRelative(padding / 2, 0, padding / 2, 0)
+            compoundDrawablePadding = padding / 2
+            setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_instagram_profile, 0, 0, 0)
             val backgroundAttribute = android.util.TypedValue()
             theme.resolveAttribute(android.R.attr.selectableItemBackground, backgroundAttribute, true)
             setBackgroundResource(backgroundAttribute.resourceId)
@@ -478,7 +680,17 @@ class MainActivity : ComponentActivity() {
                     showStatus(tr("Das Instagram-Profil konnte nicht geöffnet werden.", "Could not open the Instagram profile."))
                 }
             }
-        }, LinearLayout.LayoutParams(-2, (48 * resources.displayMetrics.density).toInt()))
+        }, LinearLayout.LayoutParams(0, (48 * density).toInt(), 1f).apply {
+            gravity = Gravity.START
+        })
+        row.addView(TextView(this).apply {
+            text = "©2026 by abdt"
+            textSize = 12f
+            setTextColor(Color.DKGRAY)
+            setPaddingRelative(padding / 2, 0, padding / 2, 0)
+        })
+        footer.addView(row)
+        return footer
     }
 
     private fun openHome() {
@@ -487,6 +699,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openManual() {
+        if (!requireAdult()) return
         resetDraft()
         emptyManualTime = now()
         fields.getValue("datetime").setText(emptyManualTime)
@@ -495,6 +708,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun contributeProduct(barcode: String) {
+        if (!requireAdult()) return
         contribution = ProductContributionDialog(
             this, barcode, german, lifecycleScope,
             pickPhoto = { chooseProductPhoto.launch("image/*") },
@@ -504,6 +718,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun reviewFood(product: FoodProduct, amount: Double) {
+        if (!requireAdult()) return
         resetDraft()
         val portion = "${java.math.BigDecimal.valueOf(amount).stripTrailingZeros().toPlainString()} ${product.unit}"
         val pack = product.match.quantity?.let { tr("Packung: $it", "Pack size: $it") }
@@ -634,6 +849,27 @@ class MainActivity : ComponentActivity() {
             .also { it.show() }
     }
 
+    private fun ageConfirmed() =
+        agePreferences.getString("version", null) == BuildConfig.VERSION_NAME &&
+            agePreferences.getLong("confirmedAt", 0L) > 0L
+
+    private fun requireAdult(): Boolean {
+        if (ageConfirmed()) return true
+        AlertDialog.Builder(this)
+            .setTitle(tr("Altersbestätigung", "Age confirmation"))
+            .setMessage(tr("Ich bestätige, dass ich mindestens 18 Jahre alt bin.",
+                "I confirm that I am at least 18 years old."))
+            .setNegativeButton(android.R.string.cancel) { _, _ ->
+                agePreferences.edit().putString("declinedVersion", BuildConfig.VERSION_NAME).apply()
+            }
+            .setPositiveButton(tr("Bestätigen", "Confirm")) { _, _ ->
+                agePreferences.edit().putString("version", BuildConfig.VERSION_NAME)
+                    .putLong("confirmedAt", System.currentTimeMillis()).remove("declinedVersion").apply()
+            }
+            .show()
+        return false
+    }
+
     private fun showSettings() {
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -641,6 +877,89 @@ class MainActivity : ComponentActivity() {
             setPadding(inset, 0, inset, inset)
         }
         val dialog = AlertDialog.Builder(this).setTitle(tr("Einstellungen", "Settings"))
+            .setView(ScrollView(this).apply { addView(content) }).setNegativeButton(android.R.string.cancel, null).create()
+        fun section(title: String) {
+            content.addView(TextView(this).apply {
+                text = title
+                setTextColor(Color.rgb(23, 86, 89))
+                setAccessibilityHeading(true)
+            })
+        }
+        fun item(title: String, open: () -> Unit) {
+            button(content, title) {
+                dialog.dismiss()
+                open()
+            }.isAllCaps = false
+        }
+        section(tr("App-Einstellungen", "App settings"))
+        item(tr("Allgemeine Einstellungen", "General settings"), ::showGeneralSettings)
+        section(tr("Datenschutz & Disclaimer", "Privacy & disclaimer"))
+        item(tr("Datenschutz auf einen Blick", "Privacy at a glance")) {
+            showInformation(tr("Datenschutz auf einen Blick", "Privacy at a glance"), privacySummary(german))
+        }
+        item(tr("Medizinischer Disclaimer", "Medical disclaimer")) {
+            showInformation(tr("Medizinischer Disclaimer", "Medical disclaimer"), disclaimerText(german))
+        }
+        item(tr("Datenschutzerklärung", "Privacy policy")) {
+            showInformation(tr("Datenschutzerklärung", "Privacy policy"), tr(
+                "Die vollständige Datenschutzerklärung ist in diesem internen Stand noch nicht veröffentlicht.",
+                "The full privacy policy is pending publication for this internal build.",
+            ))
+        }
+        section(tr("Information & Kontakt", "Information & contact"))
+        item(tr("Kontakt", "Contact"), ::showContact)
+        item(tr("Über HealthBridge", "About HealthBridge"), ::showReleaseInformation)
+        dialog.show()
+    }
+
+    private fun showContact() {
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val inset = (20 * resources.displayMetrics.density).toInt()
+            setPadding(inset, 0, inset, inset)
+        }
+        fun section(title: String) {
+            content.addView(TextView(this).apply {
+                text = title
+                setTextColor(petrol)
+                setAccessibilityHeading(true)
+            })
+        }
+        fun link(title: String, uri: String) {
+            button(content, title) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(uri)))
+                } catch (_: ActivityNotFoundException) {
+                    showInformation(title, uri)
+                }
+            }.isAllCaps = false
+        }
+        section(tr("Direkter Kontakt", "Direct contact"))
+        link("app.healthbridge@gmail.com", "mailto:app.healthbridge@gmail.com")
+        link(instagramHandle, instagramUrl)
+        section(tr("Feedback & Community", "Feedback & community"))
+        content.addView(TextView(this).apply {
+            text = tr(
+                "Bitte keine Gesundheitsdaten, Zugangsdaten oder personenbezogenen Angaben in öffentlichen Issues teilen.",
+                "Keep health data, credentials and personal information out of public issues.",
+            )
+        })
+        val repository = "https://github.com/a-bdt/HealthBridge"
+        link(tr("Problem melden", "Report a problem"), "$repository/issues/new?template=bug_report.yml")
+        link(tr("Ideen und Anregungen", "Ideas and suggestions"), "$repository/issues/new?template=feature_request.yml")
+        link("GitHub", repository)
+        AlertDialog.Builder(this).setTitle(tr("Kontakt", "Contact"))
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(tr("Schließen", "Close"), null).show()
+    }
+
+    private fun showGeneralSettings() {
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val inset = (20 * resources.displayMetrics.density).toInt()
+            setPadding(inset, 0, inset, inset)
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(tr("Allgemeine Einstellungen", "General settings"))
             .setView(content).setNegativeButton(android.R.string.cancel, null).create()
         content.addView(android.widget.CheckBox(this).apply {
             text = tr("Einführung künftig nicht mehr anzeigen", "Do not show the introduction again")
@@ -654,6 +973,16 @@ class MainActivity : ComponentActivity() {
         button(content, tr("Sprache", "Language")) {
             dialog.dismiss()
             showLanguageSettings()
+        }.isAllCaps = false
+        button(content, if (ageConfirmed()) tr("Altersbestätigung widerrufen", "Withdraw age confirmation")
+            else tr("Alter bestätigen", "Confirm age")) {
+            dialog.dismiss()
+            if (ageConfirmed()) {
+                agePreferences.edit().clear().putString("declinedVersion", BuildConfig.VERSION_NAME).apply()
+                clearAiReturn()
+            } else {
+                requireAdult()
+            }
         }.isAllCaps = false
         dialog.show()
     }
@@ -678,11 +1007,14 @@ class MainActivity : ComponentActivity() {
             Intent.ACTION_PROCESS_TEXT -> Intent.EXTRA_PROCESS_TEXT
             else -> return
         }
-        if (intent.type != "text/plain") return
-        importData(intent.getCharSequenceExtra(extra)?.toString().orEmpty())
+        if (intent.type != "text/plain" || aiStartedAt() == 0L ||
+            !ageConfirmed() || busy || saved || review.visibility == View.VISIBLE) return
+        val text = intent.getCharSequenceExtra(extra)?.toString().orEmpty()
+        if (text.length <= 32_000 && NutritionImport.isAiResponse(text, numeric.keys)) importData(text)
     }
 
     private fun shareNutritionPrompt() {
+        if (!requireAdult() || saved || review.visibility == View.VISIBLE) return
         AlertDialog.Builder(this)
             .setTitle(tr("Mit KI erfassen", "Record with AI"))
             .setItems(arrayOf(tr("Foto aufnehmen", "Take a photo"), tr("Foto aus Galerie wählen", "Choose a photo"),
@@ -788,7 +1120,11 @@ class MainActivity : ComponentActivity() {
                 }
                 try {
                     if (review.visibility != View.VISIBLE && !saved) {
-                        aiSession.edit().putLong("started", System.currentTimeMillis()).apply()
+                        if (aiStartedAt() != 0L) clearAiReturn()
+                        aiSession.edit().putLong("started", System.currentTimeMillis())
+                            .putLong("elapsed", android.os.SystemClock.elapsedRealtime())
+                            .putString("sharedPhoto", photo?.name).apply()
+                        scheduleAiExpiry()
                         openHome()
                     }
                     startActivity(Intent.createChooser(share, tr("KI-App auswählen", "Choose AI app")))
@@ -823,20 +1159,45 @@ class MainActivity : ComponentActivity() {
 
     private fun aiStartedAt(): Long {
         val started = aiSession.getLong("started", 0L)
-        return started.takeIf { it > 0 && System.currentTimeMillis() - it in 0..3_600_000L } ?: 0L
+        if (started == 0L) return 0L
+        val elapsed = aiSession.getLong("elapsed", -1L)
+        val age = android.os.SystemClock.elapsedRealtime() - elapsed
+        val wallAge = System.currentTimeMillis() - started
+        if (elapsed < 0L || age !in 0L until aiTimeoutMs || wallAge !in 0L until aiTimeoutMs ||
+            getSystemService(android.app.KeyguardManager::class.java).isDeviceLocked) {
+            clearAiReturn()
+            return 0L
+        }
+        return started
+    }
+
+    private fun scheduleAiExpiry() {
+        aiTimer.removeCallbacks(aiExpiry)
+        if (aiStartedAt() != 0L) {
+            val age = android.os.SystemClock.elapsedRealtime() - aiSession.getLong("elapsed", 0L)
+            aiTimer.postDelayed(aiExpiry, (aiTimeoutMs - age).coerceAtLeast(0L))
+        }
     }
 
     private fun clearAiReturn() {
-        aiSession.edit().remove("started").apply()
+        aiTimer.removeCallbacks(aiExpiry)
+        aiSession.getString("sharedPhoto", null)
+            ?.takeIf { it.matches(Regex("""share-[a-zA-Z0-9._-]+[.]jpg""")) }
+            ?.let { name ->
+                val file = java.io.File(aiPhotos, name)
+                revokeUriPermission(aiPhotoUri(file), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                file.delete()
+            }
+        aiSession.edit().clear().apply()
         if (::aiReturn.isInitialized) aiReturn.visibility = View.GONE
     }
 
     private fun importAiClipboard(explicit: Boolean) {
         val started = aiStartedAt()
-        if (started == 0L || busy || saved || review.visibility == View.VISIBLE) return
+        if (started == 0L || !ageConfirmed() || busy || saved || review.visibility == View.VISIBLE) return
         val clipboard = getSystemService(ClipboardManager::class.java)
         val copiedAt = clipboard.primaryClipDescription?.timestamp ?: 0L
-        val text = if (explicit || copiedAt >= started) clipboard.primaryClip?.let { clip ->
+        val text = if (copiedAt >= started) clipboard.primaryClip?.let { clip ->
             if (clip.itemCount == 1) clip.getItemAt(0).text?.toString() else null
         } else null
         if (text == null || text.length > 32_000 || !NutritionImport.isAiResponse(text, numeric.keys)) {
@@ -997,6 +1358,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        unregisterReceiver(aiScreenOff)
+        if (isFinishing) clearAiReturn() else aiTimer.removeCallbacks(aiExpiry)
         tone?.release()
         super.onDestroy()
     }
@@ -1073,6 +1436,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun persist() {
+        if (!requireAdult()) return
         if (busy || saved || mealTypeIndex(mealType) < 0) return
         busy = true
         save.isEnabled = false

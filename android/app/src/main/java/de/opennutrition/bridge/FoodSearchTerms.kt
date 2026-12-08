@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Andreas Behrendt (abdt)
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 package de.opennutrition.bridge
 
 import java.util.Locale
