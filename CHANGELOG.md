@@ -4,9 +4,24 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.7.1 DEV1 (Build 19)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.7.4 DEV1 (Build 25)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <img src="assets/healthbridge-onboarding-en.png" alt="HealthBridge onboarding on Android, showing meals and drinks flowing through Health Connect to a compatible health app such as OpenVitals" width="460">
+
+## v0.7.4 · Builds 23–25
+
+- **Build 25 · DEV1.** Refined submenu layout after the Build 24 device check. The Appearance dialog aligns the Color scheme and Appearance mode sections with the common dialog margins and separates the two groups. Dialog titles and section headings are bold. Permissions and AI and About HealthBridge use the same margins. The build and JVM tests passed. Installation and a visual check on the Galaxy Fold are pending.
+- **Build 24 · DEV1.** Settings adopted the layout of the main menu. Added German and English links to the published privacy policy, with a local summary when a browser or internet connection is unavailable. The Open Food Facts contribution dialog explains that search works without an account and that adding or correcting products requires an account of your own. The confirmation after adding food to a meal draft is easier to spot, and the header bridge graphic was refined. Installation was confirmed on a Galaxy Fold. That check identified the remaining alignment issue in the Appearance dialog.
+- **Build 23 · DEV1.** AI photo sharing and automatic clipboard import became separate, off-by-default settings. During an active session, users can still import the AI response manually. A preview and a notice about external processing appear before sharing a photo. Appearance settings offer three color schemes and system, light and dark modes. Open Food Facts results display valid Nutri-Score and Green-Score values when available. The search field can be cleared without starting a search. Entry management gained ways to resume a pending save and reconcile the local import journal with the app's own Health Connect records.
+
+## v0.7.3 · Build 22
+
+- **Build 22 · DEV1.** Refined back navigation and draft handling. Open Food Facts lookup gained request limits, a message for temporary unavailability and source links in search details. Added safeguards around public contributions and cleanup of the password field. An AI session ends when the app process stops, with temporary photo cleanup and access revocation retried on restart. The scanner guards against opening the camera twice. Updated the in-app legal notice and privacy information.
+
+## v0.7.2 · Builds 20–21
+
+- **Build 21 · DEV1.** Refined the navigation menu with petrol-colored icons, aligned labels, rounded edges and a divider between groups.
+- **Build 20 · DEV1.** Introduced on-device barcode scanning with CameraX and ZXing, local confirmation that the user is 18 or older, privacy and medical information, and a grouped menu with settings and contact information. Limited the return of AI responses to a five-minute session and added cleanup of the app's temporary photo copy and its access grant. Open Food Facts contributions require explicit confirmation before public submission. Added backup and restore for the app's own nutrition and hydration records when the required Health Connect access is available.
 
 ## v0.7.1 · Build 19
 
