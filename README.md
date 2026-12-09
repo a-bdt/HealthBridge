@@ -121,6 +121,7 @@ We welcome your interest, suggestions and constructive feedback.
 - Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
 - Email: [app.healthbridge@gmail.com](mailto:app.healthbridge@gmail.com)
 - [Impressum / Legal notice](IMPRESSUM.md)
+- [Datenschutzerklärung (DE)](PRIVACY-DE.md) / [Privacy policy (EN)](PRIVACY-EN.md)
 
 ---
 
