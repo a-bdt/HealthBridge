@@ -6,7 +6,7 @@ HealthBridge starts with a practical problem. Nutrition data can come from a foo
 
 This is the history of the internal Android builds through **v0.7.4 DEV1 (Build 25)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
-<img src="assets/healthbridge-onboarding-en.png" alt="HealthBridge onboarding on Android, showing meals and drinks flowing through Health Connect to a compatible health app such as OpenVitals" width="460">
+<a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
 
 ## v0.7.4 · Builds 23–25
 
