@@ -4,9 +4,16 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.7.4 DEV1 (Build 25)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.7.5 DEV1 (Build 29)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.7.5 · Builds 26–29
+
+- **Build 29 · DEV1.** Removed the empty status area so the full home screen, including the footer, fits on both Galaxy Fold displays at 150% Android font size. The update and both display checks were completed on-device.
+- **Build 28 · DEV1.** Reduced vertical spacing on the home screen and made the footer more compact at enlarged text sizes. The cover-display check identified remaining clipping at the bottom, which Build 29 addressed.
+- **Build 27 · DEV1.** Restored the standard header logo, widened the New meal and Edit meal actions, refined spacing across search, forms and dialogs, and reduced the size of the Open Food Facts attribution. The prices and unlocks dialog gained monochrome vector icons.
+- **Build 26 · DEV1.** Checked barcode and Open Food Facts import, Health Connect saving and correction, and the text-only AI clipboard round trip on a Galaxy Fold.
 
 ## v0.7.4 · Builds 23–25
 
