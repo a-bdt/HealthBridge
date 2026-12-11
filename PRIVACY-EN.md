@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.1 – Stand / As of 09.12.2026
+Version 1.2 · As of 11 December 2026 · HealthBridge v0.7.6 DEV1 Build 31
 
 ## 1. Controller and purpose
 
@@ -10,21 +10,21 @@ Andreas Behrendt, HealthBridge by abdt, c/o Autorenglück #99546, Albert-Einstei
 
 The nutrition module processes meal names, timestamps, meal types, nutritional values and fluid intake, and where applicable text and photos. Health Connect enables permission-based reading and writing of nutrition and hydration records. New records are saved after confirmation. Management of own records includes deletion. Permissions can be revoked in Android; this does not automatically delete existing records.
 
+If you place a HealthBridge widget on your home screen, it can display today's step count, energy intake (kcal), or recorded fluid intake (ml) from Health Connect if you grant the corresponding read permission. HealthBridge reads or calculates these daily totals on your device. The values are visible on the Android home screen. HealthBridge does not send them to a server to display the widgets. If your device supports background reading and you explicitly allow it, the widget can also refresh while the app is closed. You can revoke permissions in Health Connect or remove the widget from your home screen. Revoking access does not delete the original records stored in Health Connect. Values already displayed may remain visible until the widget refreshes.
+
 Other apps you authorise may independently read, analyse, export or synchronise Health Connect data with cloud services. HealthBridge does not control these independent operations. The respective providers’ privacy policies apply. HealthBridge remains responsible for its own processing operations.
 
 ## 3. Optional AI
 
-You choose whether to use an external AI application and which one. HealthBridge provides import instructions and, where applicable, a photo you select for sharing. The chosen provider may process information off-device and potentially outside the EEA. Consult its privacy policy and share only necessary information. The structured response is reviewed locally and saved only after confirmation. Automatic transmission of health data read from Health Connect to external AI is not envisaged. The AI session ends after five minutes at the latest, or earlier on successful import, explicit cancellation or detected screen-off or device lock. Responses from that session are no longer accepted afterwards. HealthBridge attempts to delete its own temporary photos and revoke associated file access grants. Unsuccessful cleanup operations are recorded locally and retried. External copies and gallery originals are not deleted by this process.
+You choose whether to use an external AI application and which one. HealthBridge provides import instructions and, where applicable, a photo you select for sharing. The chosen provider may process information off-device and potentially outside the EEA. Consult its privacy policy and share only necessary information. The structured response is reviewed locally and saved only after confirmation. HealthBridge shares content only when you confirm sharing. The AI session ends after five minutes at the latest, or earlier on successful import, explicit cancellation or detected screen-off or device lock. Responses from that session are no longer accepted afterwards. HealthBridge attempts to delete its own temporary photos and revoke associated file access grants. Unsuccessful cleanup operations are recorded locally and retried. External copies and gallery originals are not deleted by this process.
+
+For an optional **AI correction of an existing nutrition entry**, HealthBridge displays the complete text before sharing. It may include the previous meal description, known nutrition or hydration totals, and your correction instructions. Android hands this text to the external app you select only after you confirm “Share text”. This correction flow does not attach a photo. The separate optional photo feature is for AI-assisted capture. The selected provider may process and store the information off your device and potentially outside the EEA. Its privacy information explains its processing, possible transfers and deletion options. Ending the HealthBridge session does not delete copies held by that provider.
+
+If you paste a matching AI response, HealthBridge shows the previous and proposed versions for review. Only after you confirm does it update the description and values in your existing Health Connect record. This correction does not create a new nutrition entry. You can also correct your entries without using external AI.
 
 The photo feature and automatic clipboard import are separate optional features and are initially disabled. You can enable or revoke either in settings. Photo-feature acknowledgement is stored locally with status, date and version and is requested again after material changes. Without acknowledgement, AI photo capture and selection are unavailable. Revocation ends an active photo session; existing nutrition records remain unchanged. Manual AI import is available only within an active session. Automatic clipboard import checks for a matching response only during an active AI session.
 
-User responsibility and supplied content
-
-HealthBridge provides a technical tool for self-directed recording of nutrition and hydration data. Users are responsible for the content they select, capture and provide for processing. They must ensure that its use and disclosure comply with applicable law and third-party rights and that they have the necessary rights and permissions.
-
-Use of external AI services
-
-Users independently choose and use external AI services and decide whether to disclose images and information. HealthBridge operates no servers for receiving or AI processing of this content. The developer has no access to images transmitted to external AI services. The selected AI service's own terms and privacy policy apply to its subsequent processing. HealthBridge has no influence over that subsequent processing and assumes no responsibility for it to the extent permitted by law.
+HealthBridge does not operate its own AI service for this content. The selected external AI service’s privacy information applies to its processing. HealthBridge remains responsible for its own processing operations.
 
 Statutory responsibility
 
@@ -37,6 +37,10 @@ Product searches transmit search terms or barcodes to Open Food Facts (OFF); ret
 ## 5. Local storage and security
 
 HealthBridge stores settings, AI return-session information and an import journal locally. Temporary files may be created for photo sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
+
+If you save a portion as a favorite, HealthBridge stores its name, reference amount, known values, any barcode and usage statistics locally on your device. You can delete individual favorites or clear the entire list, including its usage statistics. This does not delete any existing Health Connect records.
+
+Build 31 stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
 
 Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
 
@@ -51,6 +55,8 @@ We handle ordinary support enquiries, public technical feedback and voluntary te
 For local capture, you determine the content and storage decisions. The app processes these data on your device; this does not give us access to your health records. Optional product searches serve product identification; for ordinary search and connection data, our integration relies on the legitimate interest in providing this function (Article 6(1)(f) GDPR). Do not use personal or health-related information as search terms. Manual entry is available. Voluntary public contributions follow your explicit selection and confirmation; the platform processes them under its own terms. The necessary data transmission serves our legitimate interest in enabling voluntary contributions to improve and complete the publicly accessible food database (Article 6(1)(f) GDPR). Participation is voluntary.
 
 Google and Meta identify the EU-US Data Privacy Framework for covered US recipients; GitHub identifies this framework and standard contractual clauses. Information about applicable safeguards is available in the providers' notices, including https://privacycenter.instagram.com/policy/ and https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement . AI and storage providers you select have their own terms and transfer mechanisms. External copies, public edit histories and provider backups are subject to their respective deletion procedures.
+
+If we use Google Drive for early testing, we may use your email address to give you access to the test folder. Google processes data about use of Drive as described in its own privacy information. For technical feedback, the device model, Android version, step tested and observed outcome are enough. Please do not send real health data, credentials or screenshots that identify anyone. Use made-up examples for test records. [Google Privacy Policy](https://policies.google.com/privacy?hl=en)
 
 Contact and tester data are generally collected directly from you; for public feedback they originate from your platform contribution, including publicly visible profile details. Providing these data is voluntary and is not a statutory or contractual requirement; without necessary details we may be unable to handle an enquiry or test participation. We do not make automated decisions producing legal or similarly significant effects. You may object to processing based on legitimate interests on grounds relating to your particular situation.
 
