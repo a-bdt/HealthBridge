@@ -4,9 +4,30 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.7.4 DEV1 (Build 25)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.7.7 DEV1 (Build 32 R4)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.7.7 · Build 32 · Internal testing
+
+[Release notes for Build 32 R4 (German)](RELEASE-NOTES-Build32-R4.md)
+
+- **R4.** Choose a provider once. The app selects the handoff format. Provider buttons sit side by side where space permits. Open “View request” to inspect the full instructions.
+- **R3.** Prefer PDF and allow text for a new entry without a photo when the provider cannot receive PDF.
+- **R2.** Improved spacing in AI dialogs and introduction navigation.
+- **Initial build.** Added a local PDF request with an optional photo, request-bound JSON file import by sharing or selection, review before saving, cleanup of temporary files and revised bilingual help. A synthetic ChatGPT request without a photo reached the review screen. Full device and provider verification is pending.
+
+## v0.7.6 · Builds 30–31
+
+- **Build 31.** Added bilingual widget FAQs and consistent submenu spacing.
+- **Build 30.** Consolidated navigation, revised AI meal correction and added daily widgets.
+
+## v0.7.5 · Builds 26–29
+
+- **Build 29.** Hid the empty status area to make room for the home screen footer.
+- **Build 28.** Reduced spacing on the home screen and in the footer.
+- **Build 27.** Refined meal actions, branding, spacing, attribution and the pricing dialog.
+- **Build 26.** Separated new meals from editing. Added manual and portion-based changes, barcode and favorite additions and text-based AI correction.
 
 ## v0.7.4 · Builds 23–25
 

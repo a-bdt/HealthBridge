@@ -1,6 +1,8 @@
 # HealthBridge – Privacy policy
 
-Version 1.2 · As of 11 December 2026 · HealthBridge v0.7.6 DEV1 Build 31
+Version 1.3 · 16 December 2026 · HealthBridge v0.7.7 DEV1 Build 32 R4
+
+[For Build 31, see privacy policy v1.2](https://github.com/a-bdt/HealthBridge/blob/80e75a113be597bd92860a58e070ac54ea06c6f5/PRIVACY-EN.md)
 
 ## 1. Controller and purpose
 
@@ -16,13 +18,17 @@ Other apps you authorise may independently read, analyse, export or synchronise 
 
 ## 3. Optional AI
 
-You choose whether to use an external AI application and which one. HealthBridge provides import instructions and, where applicable, a photo you select for sharing. The chosen provider may process information off-device and potentially outside the EEA. Consult its privacy policy and share only necessary information. The structured response is reviewed locally and saved only after confirmation. HealthBridge shares content only when you confirm sharing. The AI session ends after five minutes at the latest, or earlier on successful import, explicit cancellation or detected screen-off or device lock. Responses from that session are no longer accepted afterwards. HealthBridge attempts to delete its own temporary photos and revoke associated file access grants. Unsuccessful cleanup operations are recorded locally and retried. External copies and gallery originals are not deleted by this process.
+Manual entry and barcode scanning are available without AI. For optional AI capture, HealthBridge checks on your device which supported apps can receive the required format. You choose the provider. Tapping the provider button passes the request to its app. Use “View request” to read the instructions first.
 
-For an optional **AI correction of an existing nutrition entry**, HealthBridge displays the complete text before sharing. It may include the previous meal description, known nutrition or hydration totals, and your correction instructions. Android hands this text to the external app you select only after you confirm “Share text”. This correction flow does not attach a photo. The separate optional photo feature is for AI-assisted capture. The selected provider may process and store the information off your device and potentially outside the EEA. Its privacy information explains its processing, possible transfers and deletion options. Ending the HealthBridge session does not delete copies held by that provider.
+HealthBridge creates a PDF locally with instructions, a random request ID and, if selected, a photo. When you create an entry without a photo and the selected app cannot receive PDFs, HealthBridge can send text instead. The external app receives temporary read access to the PDF.
 
-If you paste a matching AI response, HealthBridge shows the previous and proposed versions for review. Only after you confirm does it update the description and values in your existing Health Connect record. This correction does not create a new nutrition entry. You can also correct your entries without using external AI.
+For an **AI correction**, the PDF can also include the existing meal description, known nutrition or hydration totals and your requested changes. You can include a photo here as well. Check the details before sharing. The provider may process and store this information off your device, including outside the EEA. Check its privacy information and deletion options.
 
-The photo feature and automatic clipboard import are separate optional features and are initially disabled. You can enable or revoke either in settings. Photo-feature acknowledgement is stored locally with status, date and version and is requested again after material changes. Without acknowledgement, AI photo capture and selection are unavailable. Revocation ends an active photo session; existing nutrition records remain unchanged. Manual AI import is available only within an active session. Automatic clipboard import checks for a matching response only during an active AI session.
+Share the JSON response file with HealthBridge or select it yourself. HealthBridge checks the request ID, format and nutrition values locally. Review the preview. Data is written to Health Connect only after you confirm. For corrections, you can compare existing and proposed details.
+
+Requests remain valid for up to 15 minutes. A detected device lock, process restart, cancellation or successful import into the preview may end a request earlier. HealthBridge attempts to delete its temporary photos and PDFs and revoke read permissions. Interrupted work may leave files until the next cleanup. Failed cleanup attempts are recorded locally for retry. Original photos, your downloads, external copies and chats are unaffected. Manage them separately on your device and with the provider.
+
+Photos and automatic clipboard import are separate optional features, initially disabled. Change them in settings. Photo acknowledgement is stored locally with its status, date and version. During an active capture, you can manually import a matching clipboard response. Automatic checks are limited to active text requests with the option enabled. For a correction you can also paste the response yourself.
 
 HealthBridge does not operate its own AI service for this content. The selected external AI service’s privacy information applies to its processing. HealthBridge remains responsible for its own processing operations.
 
@@ -36,11 +42,11 @@ Product searches transmit search terms or barcodes to Open Food Facts (OFF); ret
 
 ## 5. Local storage and security
 
-HealthBridge stores settings, AI return-session information and an import journal locally. Temporary files may be created for photo sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
+HealthBridge stores settings, AI return-session information and an import journal locally. Temporary files may be created for photo and PDF sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
 
 If you save a portion as a favorite, HealthBridge stores its name, reference amount, known values, any barcode and usage statistics locally on your device. You can delete individual favorites or clear the entire list, including its usage statistics. This does not delete any existing Health Connect records.
 
-Build 31 stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
+Build 32 stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
 
 Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
 

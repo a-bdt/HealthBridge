@@ -1,6 +1,8 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.2 · Stand 11.12.2026 · HealthBridge v0.7.6 DEV1 Build 31
+Version 1.3 · 16.12.2026 · HealthBridge v0.7.7 DEV1 Build 32 R4
+
+[Für Build 31 gilt die Datenschutzerklärung v1.2](https://github.com/a-bdt/HealthBridge/blob/80e75a113be597bd92860a58e070ac54ea06c6f5/PRIVACY-DE.md)
 
 ## 1. Verantwortlicher und Zweck
 
@@ -16,13 +18,17 @@ Andere von dir autorisierte Apps können Daten aus Health Connect eigenständig 
 
 ## 3. Optionale KI
 
-Du wählst selbst, ob und welche externe KI-Anwendung du verwendest. HealthBridge stellt eine Importanweisung und gegebenenfalls ein von dir ausgewähltes Foto zur Übergabe bereit. Der gewählte Anbieter kann Informationen außerhalb des Geräts und gegebenenfalls außerhalb des EWR verarbeiten. Beachte dessen Datenschutzbestimmungen. Übernimm nur erforderliche Informationen. Die zurückgegebene strukturierte Antwort wird lokal geprüft und erst nach deiner Bestätigung gespeichert. HealthBridge übergibt Inhalte über den von dir bestätigten Teilen-Vorgang. Die KI-Sitzung endet spätestens nach fünf Minuten oder früher bei erfolgreichem Import, bewusstem Abbruch oder erkanntem Ausschalten des Displays bzw. Gerätesperre. Danach wird keine Antwort aus dieser Sitzung mehr übernommen. HealthBridge versucht, eigene temporäre Fotos zu löschen und zugehörige Dateifreigaben zu widerrufen. Nicht erfolgreich abgeschlossene Bereinigungen werden lokal vorgemerkt und erneut versucht. Externe Kopien und Galerieoriginale werden dadurch nicht gelöscht.
+Du kannst Mahlzeiten manuell oder per Barcode erfassen. Für die freiwillige KI-Erfassung prüft HealthBridge auf deinem Gerät, welche unterstützten Apps das benötigte Format empfangen können. Du wählst den Anbieter. Mit dem Antippen der Anbieterschaltfläche übergibst du den Auftrag an dessen App. Über „Auftrag anzeigen“ kannst du die Anweisung vorher lesen.
 
-Bei der optionalen **KI-Korrektur eines vorhandenen Ernährungseintrags** zeigt HealthBridge vor dem Teilen den vollständigen Text. Er kann die bisherige Mahlzeitenbeschreibung, bekannte Nährwert- oder Flüssigkeitsgesamtwerte und deine Änderungsanweisung enthalten. Erst wenn du „Text teilen“ bestätigst, übergibt Android diesen Text an die von dir gewählte externe App. In diesem Korrekturpfad wird kein Foto mitgegeben. Die separate optionale Fotofunktion dient der KI-Erfassung. Der gewählte Anbieter kann die übergebenen Inhalte außerhalb deines Geräts und gegebenenfalls außerhalb des EWR verarbeiten und speichern. Seine Datenschutzinformationen geben Auskunft über seine Verarbeitung, mögliche Übermittlungen und Löschmöglichkeiten. Das Beenden der Sitzung in HealthBridge löscht keine beim Anbieter entstandenen Kopien.
+HealthBridge erstellt lokal eine PDF mit Anweisung, zufälliger Auftragskennung und gegebenenfalls einem von dir ausgewählten Foto. Bei einer neuen Erfassung ohne Foto kann die Übergabe als Text erfolgen, wenn die gewählte App keine PDF empfangen kann. Die externe App erhält für die PDF einen vorübergehenden Lesezugriff.
 
-Wenn du eine passende KI-Antwort einfügst, zeigt HealthBridge die bisherige und die vorgeschlagene Fassung zur Prüfung. Erst nach deiner Bestätigung werden Beschreibung und Werte im bestehenden eigenen Health-Connect-Eintrag aktualisiert. Der Korrekturvorgang legt keinen neuen Ernährungseintrag an. Du kannst deine Einträge auch ohne externe KI korrigieren.
+Bei einer **KI-Korrektur** kann die PDF zusätzlich die bisherige Beschreibung der Mahlzeit, bekannte Nährwert- oder Flüssigkeitsgesamtwerte und deine Änderungsanweisung enthalten. Du kannst auch hier ein Foto hinzufügen. Prüfe, welche Angaben du teilen möchtest. Der Anbieter kann die übergebenen Inhalte außerhalb deines Geräts und gegebenenfalls außerhalb des EWR verarbeiten und speichern. Beachte seine Datenschutzhinweise und Löschmöglichkeiten.
 
-Die Fotofunktion und der automatische Zwischenablageimport sind getrennt optional und zunächst deaktiviert. Du kannst beide in den Einstellungen aktivieren und widerrufen. Die Bestätigung der Fotofunktion wird lokal mit Status, Datum und Version gespeichert; bei wesentlichen Änderungen wird sie erneut eingeholt. Ohne Bestätigung ist die KI-Fotoaufnahme und -auswahl nicht verfügbar. Ein Widerruf beendet eine laufende Fotositzung; bestehende Ernährungsdaten bleiben erhalten. Die manuelle KI-Übernahme ist nur innerhalb einer aktiven Sitzung möglich. Die automatische Zwischenablageübernahme prüft nur während einer aktiven KI-Sitzung auf eine passende Antwort.
+Teile die JSON-Antwortdatei mit HealthBridge oder wähle sie selbst aus. HealthBridge prüft lokal unter anderem die Auftragskennung, das Format und die Nährwerte. Prüfe die Vorschau. Erst nach deiner Bestätigung werden Daten in Health Connect geschrieben. Bei einer Korrektur werden dir die bisherigen und die vorgeschlagenen Angaben zum bestehenden Eintrag angezeigt.
+
+Der Auftrag ist höchstens 15 Minuten gültig. Eine erkannte Gerätesperre, ein Prozessneustart, ein Abbruch oder eine erfolgreiche Übernahme in die Vorschau können ihn früher beenden. HealthBridge versucht, eigene temporäre Fotos und PDF-Dateien zu löschen und Leserechte zu widerrufen. Bei einem unterbrochenen Vorgang können Reste bis zur nächsten Bereinigung bestehen bleiben. Fehlgeschlagene Bereinigungen werden lokal vorgemerkt. Originalfotos, eigene Downloads, externe Kopien und Chats bleiben davon unberührt. Verwalte diese getrennt auf deinem Gerät und beim Anbieter.
+
+Fotos und automatischer Zwischenablageimport sind getrennt optional und zunächst deaktiviert. Du kannst beides in den Einstellungen ändern. Die Fotobestätigung wird lokal mit Status, Datum und Version gespeichert. Bei aktiver Erfassung kannst du eine passende Antwort auch manuell aus der Zwischenablage übernehmen. Die automatische Prüfung ist auf aktive Textaufträge mit eingeschalteter Option beschränkt. Für eine Korrektur kannst du die Antwort auch selbst einfügen.
 
 HealthBridge betreibt für diese Inhalte keinen eigenen KI-Dienst. Für die Verarbeitung durch den gewählten externen KI-Dienst gelten dessen Datenschutzinformationen. Die Verantwortung für Verarbeitungsvorgänge von HealthBridge bleibt unberührt.
 
@@ -36,11 +42,11 @@ Bei der Produktsuche werden Suchbegriffe oder Barcodes an Open Food Facts (OFF) 
 
 ## 5. Lokale Speicherung und Sicherheit
 
-HealthBridge speichert Einstellungen, Informationen zur KI-Rückkehr und ein Importjournal lokal. Für die Fotoübergabe können temporäre Dateien entstehen. Das automatische Android-App-Backup ist deaktiviert; dies ist keine Garantie gegen sämtliche gerätespezifischen Übertragungsverfahren. Netzwerkanfragen sind auf verschlüsselte Verbindungen ausgelegt. Geräteschutz und die Sicherheit bewusst gewählter externer Dienste bleiben ebenfalls wichtig.
+HealthBridge speichert Einstellungen, Informationen zur KI-Rückkehr und ein Importjournal lokal. Für die Foto- und PDF-Übergabe können temporäre Dateien entstehen. Das automatische Android-App-Backup ist deaktiviert; dies ist keine Garantie gegen sämtliche gerätespezifischen Übertragungsverfahren. Netzwerkanfragen sind auf verschlüsselte Verbindungen ausgelegt. Geräteschutz und die Sicherheit bewusst gewählter externer Dienste bleiben ebenfalls wichtig.
 
 Wenn du eine Portion als Favorit speicherst, hält HealthBridge die Bezeichnung, Bezugsmenge, bekannten Werte, gegebenenfalls den Barcode und die Nutzungsstatistik lokal auf deinem Gerät. Du kannst einzelne Favoriten oder die ganze Liste einschließlich der Nutzungsstatistik löschen. Bereits gespeicherte Health-Connect-Einträge bleiben dabei erhalten.
 
-Build 31 speichert den Zustand und die Zeitpunkte der internen Testphase sowie gegebenenfalls der Testfreischaltung lokal auf dem Gerät. Die APK enthält die Google-Play-Billing-Bibliothek. Für diese Vorabversion ist kein Play-Kaufprodukt konfiguriert. Kauf und Kaufwiederherstellung über Google Play sind mit diesem Build nicht aktiv.
+Build 32 speichert den Zustand und die Zeitpunkte der internen Testphase sowie gegebenenfalls der Testfreischaltung lokal auf dem Gerät. Die APK enthält die Google-Play-Billing-Bibliothek. Für diese Vorabversion ist kein Play-Kaufprodukt konfiguriert. Kauf und Kaufwiederherstellung über Google Play sind mit diesem Build nicht aktiv.
 
 Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. Die JSON-Sicherungsdatei ist nicht durch HealthBridge verschlüsselt. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
 
