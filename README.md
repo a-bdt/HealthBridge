@@ -12,6 +12,18 @@
 
 ---
 
+## What you can do with HealthBridge
+
+**Android · v0.8.0 DEV1 · Build 56 · 21 December 2026 · Internal testing**
+
+Record a meal for Health Connect or turn a treatment plan into calendar events. Both modules let you review the details before saving. External AI is optional.
+
+**Deutsch** · Mit HealthBridge kannst du Mahlzeiten für Health Connect erfassen und Behandlungstermine im Android-Kalender organisieren. Du prüfst die Vorschau und entscheidest, was gespeichert wird. [Was wir auf dem Fold getestet haben](RELEASE-NOTES-Build56.md)
+
+[Development history](CHANGELOG.md) · [Privacy in English](PRIVACY-EN.md) · [Datenschutz](PRIVACY-DE.md)
+
+Interested in testing? [Tell us which workflow you would try](mailto:app.healthbridge@gmail.com). Please use fictional examples and keep personal health information out of email and GitHub issues. There is no public APK yet.
+
 ## Project overview
 
 [HealthBridge OnePager (English, PDF)](docs/HealthBridge_ORG-005_OnePager_v1.2.2_EN.pdf) — vision, mission and modular capture architecture.
@@ -54,19 +66,13 @@ HealthBridge is being developed as a modular mobile application, bringing differ
 
 ### Nutrition
 
-The nutrition module is the starting point of our development.
+Enter a meal manually, scan a barcode or review an optional AI import. Look up products with Open Food Facts, reuse favourites and save confirmed nutrition and hydration data to Health Connect.
 
-Its primary focus is the simple recording of meals, beverages and nutritional values, as well as the structured transfer of this information to existing health systems.
+### Health appointments
 
-The development scope includes:
+Take a physiotherapy plan with an initial assessment and three weekly sessions. Enter the visits manually or check a draft prepared using an external AI app. Review dates, times and duration together, then choose which parts to save to your Android calendar. The agenda helps you find the event, open directions or bring up the practice number in the dialer.
 
-- Manual entry of nutritional data.
-- Import of structured nutritional information.
-- Use of AI-generated nutritional information.
-- Integration of food databases such as Open Food Facts.
-- Recording of fluid and caffeine intake.
-- Management of personally recorded data.
-- Integration with the central health data interfaces of the respective mobile platforms.
+The Android calendar app handles changes to recurring events. A calendar provider may split a series or take time to sync. HeBri can flag a possible continuation for review. Handwritten appointment slips are still being evaluated.
 
 ### Future Perspectives
 
@@ -130,5 +136,7 @@ We welcome your interest, suggestions and constructive feedback.
 *Your health. Your data. Your control.*
 
 ## Android source code
+
+Build 56 is the current internal test build. The public source snapshot below is older and cannot reproduce Build 56.
 
 The original [Android application source and build configuration](android/) for v0.7.2 DEV1, Build 21, are available under the [GNU Affero General Public License, version 3 or later](android/LICENSE). Earlier Apache releases retain their [original license](android/LICENSE-APACHE-2.0). See the [third-party and asset notices](android/THIRD_PARTY_NOTICES.md) for scope and attribution. See the [development changelog](CHANGELOG.md) for the history of the internal builds.

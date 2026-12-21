@@ -1,6 +1,8 @@
 # HealthBridge – Privacy policy
 
-Version 1.3 · 16 December 2026 · HealthBridge v0.7.7 DEV1 Build 32 R4
+Version 1.4 · 21 December 2026 · HealthBridge v0.8.0 DEV1 from Build 56
+
+[For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
 [For Build 31, see privacy policy v1.2](https://github.com/a-bdt/HealthBridge/blob/80e75a113be597bd92860a58e070ac54ea06c6f5/PRIVACY-EN.md)
 
@@ -15,6 +17,20 @@ The nutrition module processes meal names, timestamps, meal types, nutritional v
 If you place a HealthBridge widget on your home screen, it can display today's step count, energy intake (kcal), or recorded fluid intake (ml) from Health Connect if you grant the corresponding read permission. HealthBridge reads or calculates these daily totals on your device. The values are visible on the Android home screen. HealthBridge does not send them to a server to display the widgets. If your device supports background reading and you explicitly allow it, the widget can also refresh while the app is closed. You can revoke permissions in Health Connect or remove the widget from your home screen. Revoking access does not delete the original records stored in Health Connect. Values already displayed may remain visible until the widget refreshes.
 
 Other apps you authorise may independently read, analyse, export or synchronise Health Connect data with cloud services. HealthBridge does not control these independent operations. The respective providers’ privacy policies apply. HealthBridge remains responsible for its own processing operations.
+
+## 2a. Health appointments
+
+An appointment can reveal health information. Depending on your input, HeBri processes dates, times, duration, recurrence, specialty, practice, clinician, address, phone number and preparation notes. You can resume a locally saved draft for up to 15 minutes. Restarting your device ends this option.
+
+**Calendar and agenda.** With your permission, HeBri reads available calendars and queries events and recurring instances for the agenda. This includes titles, times, locations and descriptions, for example to identify related events after an edit. Android calendar permission provides broader access than the entries shown in the HeBri agenda. If you ask HeBri to remember a calendar, it stores its ID, name and, where applicable, the Google account locally.
+
+HeBri writes selected appointments only after you confirm. Review the details in the preview, especially the phone number and preparation notes. A technical identifier in the description and local references help locate events. People with calendar access may see these details depending on sharing settings. Choose an appropriate calendar for sensitive events.
+
+**Sync.** Depending on account settings, the calendar provider may transfer entries to its servers and other devices. If you select the additional sync option for a Google calendar, HeBri asks Android to sync the calendar account after saving. This may include other changes in that account. Automatic sync can occur independently.
+
+**Other apps.** Opening an event passes its reference to the calendar app. Navigation passes the address to the map app. Opening the dialer passes the number to the phone app. HeBri does not place a call. For optional AI capture, the request and an attached photo of an appointment slip may contain health information. Remove unnecessary details before sharing. See section 3 and the providers’ privacy notices.
+
+**Storage and deletion.** Depending on device support, your choices and permissions, practice details may be stored in app storage or via Medical Records in Health Connect. Revoking calendar access stops further app access. Existing entries remain. Delete calendar entries in your calendar and Health Connect data separately in Health Connect. Clearing app data removes local settings and references. Copies held by calendar or AI providers may remain.
 
 ## 3. Optional AI
 
@@ -46,9 +62,11 @@ HealthBridge stores settings, AI return-session information and an import journa
 
 If you save a portion as a favorite, HealthBridge stores its name, reference amount, known values, any barcode and usage statistics locally on your device. You can delete individual favorites or clear the entire list, including its usage statistics. This does not delete any existing Health Connect records.
 
-Build 32 stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
+HeBri stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
 
 Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
+
+The price preview in Build 56 displays locally stored amounts. It sends no payment data and cannot initiate purchases.
 
 ## 6. Contact, deletion and rights
 

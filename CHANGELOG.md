@@ -1,12 +1,31 @@
 # HealthBridge development changelog
 
-**From a JSON-to-Health Connect prototype to three ways to record a meal.**
+**Nutrition for Health Connect and health appointments for the Android calendar.**
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.7.7 DEV1 (Build 32 R4)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 56)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 56 · Internal testing
+
+[Release notes and device checks in German](RELEASE-NOTES-Build56.md) · [Privacy v1.4](PRIVACY-EN.md)
+
+- **56** Added a local one-time price preview for both modules and the bundle. Purchasing and restoration are inactive.
+- **55** Added illustrations, a clearer Help menu and a choice of where to continue after a learning guide.
+- **54** Revised follow-up forms, date formats and guidance on recurring events. Added an optional Google calendar sync request after saving.
+- **53** Added review of possible series continuations after changes in the calendar app.
+- **52** Added review of multi-visit AI imports and conflict checks within a plan. Testing with handwritten notes remains open.
+- **51** Combined individual follow-ups and recurring sections in one selectable preview.
+- **50** Added native daily, weekly and monthly recurring events and a preview of the dates.
+- **48–49** Expanded onboarding to five illustrated pages and improved navigation back from the expanded agenda.
+- **46–47** Added address review, map handoff and a separately scrollable agenda.
+- **44–45** Corrected shifts between module screens and checked front and inner displays with enlarged text.
+
+### Development between Build 32 R4 and Build 43
+
+The work leading to Build 43 added the health appointments module, calendar preview and agenda, optional preparation details and switching between modules. This is a summary of the milestone. Individual intermediate build numbers are omitted where the evidence is incomplete.
 
 ## v0.7.7 · Build 32 · Internal testing
 
