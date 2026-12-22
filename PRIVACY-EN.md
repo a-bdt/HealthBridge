@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.6 · 22 December 2026 · HealthBridge v0.8.0 DEV1 from Build 63
+Version 1.7 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 64
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -32,11 +32,13 @@ HeBri writes selected appointments only after you confirm. Review the details in
 
 **Storage and deletion.** You confirm practice favorites separately from appointments. The preview shows the storage location. When Medical Records is available and authorized, HealthBridge saves the clinician, practice and specialty to its own Health Connect source. The address and technical reference stay in private app storage. Without access, new favorites are saved locally, including when access is lost before writing and the preview disclosed this fallback. If a write is unconfirmed, the reference is kept for review without making a local replacement copy of the clinician details. Favorites exclude phone numbers, preparation notes and appointments. Existing favorites are never moved automatically. Remove a favorite under “Practice favorites”. Removing a Health Connect favorite requires access. The local address and reference are removed only after deletion of the associated records is confirmed. Drafts and calendars remain independent. Revoking calendar access stops further app access. Existing entries remain. Delete calendar entries in your calendar and Health Connect data separately in Health Connect. Clearing app data removes local settings and references. Copies held by calendar or AI providers may remain.
 
+On request, internal FHIR diagnostics read HealthBridge’s own practice data again from Health Connect to show resource types and links. No diagnostic log is created or sent to third parties.
+
 ## 3. Optional AI
 
 AI capture is optional. When preparing a request, HealthBridge checks on the device which directly supported apps can receive the required format. Choose a recipient in the AI app field. “View request” shows the instructions. “Apply” confirms the selection. Only the handoff button starts sharing. A preferred app can be remembered locally. Clear the checkbox and apply the selection to delete this preference.
 
-**Other app …** At your request, HealthBridge opens the Android share sheet with the request. Android may show a preview and list non-AI recipients. Check the destination before tapping it. The selected recipient may process, store and share the content, including health data, under its own terms. Check its privacy information and deletion options. HealthBridge does not remember this selection as a preferred app. A compatible response is not guaranteed. This route shares photos and corrections as PDFs with temporary read access and other requests as text.
+**Other app …** At your request, HealthBridge asks Android which apps can receive text or PDFs. The list shows app and package names and may include non-AI apps. HealthBridge does not save the list or send it to a server. Back returns to the preview without sharing. Tapping a recipient sends the request. Photos and corrections are shared as PDFs with temporary read access, other requests as text. Check the recipient and its privacy notice first. It may process, store and share the content, including health data, under its own terms. This selection is not saved as a preferred app. A compatible response is not guaranteed.
 
 HealthBridge creates a PDF locally with instructions, a random request ID and, if selected, a photo. When you create an entry without a photo and the selected app cannot receive PDFs, HealthBridge can send text instead. The external app receives temporary read access to the PDF.
 
@@ -59,6 +61,8 @@ Statutory data protection obligations and mandatory liability rules remain unaff
 Product searches transmit search terms or barcodes to Open Food Facts (OFF); retrieving product images generates additional network requests. Searches do not transmit Health Connect records or consumed quantities. OFF is responsible for processing within its own services (21 Rue des Îles, 94100 Saint-Maur-des-Fossés, France). According to its privacy policy, IP addresses and visit logs are retained for three years for security, technical analysis and popularity measurement. This general provider retention period does not guarantee a specific retention period for API requests. Product searches do not require an account. Correcting product information or adding new products through HealthBridge requires your own Open Food Facts account. Voluntary product contributions may transmit barcodes, reviewed product information, packaging photos and required credentials. Contributions and their edit history are public; user identifiers may be public; according to OFF, database contributions remain traceable after account deletion through a replacement unique identifier. HealthBridge uses credentials for the contribution process and does not persist them in the contribution form. Avoid personal information in contributions and photos. Privacy contact: privacy@openfoodfacts.org. Legally binding French version: https://fr.openfoodfacts.org/privacy. Before contributing, you confirm the origin of the original packaging data, your rights to your own photos, public availability and the OFF terms of use.
 
 ## 5. Local storage and security
+
+HealthBridge remembers the acknowledged privacy policy on this device using its version and a checksum of both language versions. This local setting lets the app show changes at startup. It grants no permissions and is removed when app data is cleared.
 
 HealthBridge stores settings, AI return-session information and an import journal locally. Temporary files may be created for photo and PDF sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
 
@@ -89,3 +93,9 @@ Contact and tester data are generally collected directly from you; for public fe
 ## 8. Changes
 
 Before further processing for a new purpose, we inform you of that purpose and the relevant additional information. This policy is reviewed when processing changes and updated where necessary. The applicable version will be published with its date.
+
+**Section 2a · Health appointments.** Internal diagnostics check links between your practice records in Health Connect.
+
+**Section 3 · AI.** For “Other app …”, HealthBridge lists matching apps. Only tapping a recipient shares the request.
+
+**Section 5 · Storage.** This device remembers which version you acknowledged.

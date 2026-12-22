@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.6 · 22.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 63
+Version 1.7 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 64
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -32,11 +32,13 @@ Erst nach deiner Bestätigung schreibt HeBri die ausgewählten Termine in den Ka
 
 **Speicherorte und Löschen.** Praxisfavoriten bestätigst du getrennt vom Termin. Die Vorschau zeigt den Speicherort. Bei verfügbarer und freigegebener Funktion Medical Records speichert HealthBridge Arzt, Praxis und Fachrichtung in der eigenen Quelle in Health Connect. Adresse und technische Zuordnung bleiben im privaten App-Speicher. Ohne Zugriff wird ein neuer Favorit lokal gespeichert, auch wenn der Zugriff vor dem Schreiben entfällt und die Vorschau diesen Fall nennt. Bei unklarem Schreibergebnis bleibt die Zuordnung zur Prüfung bestehen. Es entsteht keine lokale Ersatzkopie der Arztdaten. Telefonnummer, Vorbereitung und Termine gehören nicht zum Favoriten. Bestehende Favoriten werden nicht automatisch übertragen. Entferne einen Favoriten unter „Praxisfavoriten“. Für Health-Connect-Favoriten ist dazu Zugriff erforderlich. Lokale Adresse und Zuordnung werden erst nach bestätigter Entfernung der zugehörigen Daten gelöscht. Entwürfe und Kalender bleiben unabhängig. Das Entziehen der Kalenderberechtigung sperrt den weiteren Zugriff der App. Es löscht keine vorhandenen Einträge. Entferne Kalendereinträge im Kalender und Daten in Health Connect dort gesondert. Das Löschen der App-Daten entfernt lokale Einstellungen und Verweise. Kopien bei Kalender- oder KI-Anbietern können bestehen bleiben.
 
+Die interne FHIR-Diagnose liest auf Wunsch eigene Praxisdaten erneut aus Health Connect und zeigt Ressourcentypen und Verknüpfungen an. Sie erstellt kein Diagnoseprotokoll und übermittelt nichts an Dritte.
+
 ## 3. Optionale KI
 
 Die KI-Erfassung ist freiwillig. HealthBridge prüft beim Vorbereiten des Auftrags auf dem Gerät, welche direkt unterstützten Apps das benötigte Format empfangen können. Im Feld „KI-App“ wählst du den Empfänger. „Auftrag anzeigen“ zeigt die Anweisung. „Übernehmen“ bestätigt die Auswahl. Erst die Übergabeschaltfläche startet die Weitergabe. Die bevorzugte App kann lokal gemerkt werden. Entferne das Häkchen und bestätige die Auswahl, um diese Einstellung zu löschen.
 
-**Andere App …** Auf deinen Wunsch öffnet HealthBridge die Android-Teilen-Ansicht mit dem Auftrag. Android kann eine Vorschau und auch Empfänger ohne KI anzeigen. Prüfe die Ziel-App vor dem Antippen. Der gewählte Empfänger kann die Inhalte einschließlich Gesundheitsdaten nach seinen eigenen Bedingungen verarbeiten, speichern und weitergeben. Prüfe seine Datenschutzhinweise und Löschmöglichkeiten. HealthBridge speichert diese Auswahl nicht als bevorzugte App. Eine passende Rückgabe ist nicht gewährleistet. Bei diesem Weg werden Fotos und Korrekturen als PDF mit vorübergehendem Lesezugriff übergeben, sonst wird Text geteilt.
+**Andere App …** Auf deinen Wunsch fragt HealthBridge bei Android ab, welche Apps Text oder PDF empfangen können. Die Auswahl zeigt App- und Paketnamen. Auch Apps ohne KI können erscheinen. HealthBridge speichert die Liste nicht und sendet sie an keinen Server. Zurück führt ohne Übergabe zur Vorschau. Erst das Antippen eines Empfängers übergibt den Auftrag. Fotos und Korrekturen werden als PDF mit vorübergehendem Lesezugriff übergeben, sonst wird Text geteilt. Prüfe den Empfänger und seine Datenschutzhinweise vor dem Antippen. Er kann die Inhalte einschließlich Gesundheitsdaten nach seinen eigenen Bedingungen verarbeiten, speichern und weitergeben. Diese Auswahl wird nicht als bevorzugte App gespeichert. Eine passende Rückgabe ist nicht gewährleistet.
 
 HealthBridge erstellt lokal eine PDF mit Anweisung, zufälliger Auftragskennung und gegebenenfalls einem von dir ausgewählten Foto. Bei einer neuen Erfassung ohne Foto kann die Übergabe als Text erfolgen, wenn die gewählte App keine PDF empfangen kann. Die externe App erhält für die PDF einen vorübergehenden Lesezugriff.
 
@@ -59,6 +61,8 @@ Die gesetzlich bestehenden Datenschutzpflichten und zwingenden Haftungsvorschrif
 Bei der Produktsuche werden Suchbegriffe oder Barcodes an Open Food Facts (OFF) übermittelt; beim Abruf von Produktbildern entstehen weitere Netzwerkanfragen. Die Suche übermittelt keine Health-Connect-Datensätze oder verzehrten Mengen. OFF ist für die Verarbeitung im Rahmen seiner eigenen Dienste verantwortlich (21 Rue des Îles, 94100 Saint-Maur-des-Fossés, Frankreich). Laut OFF-Datenschutzrichtlinie werden IP-Adressen und Besuchsprotokolle für Sicherheit, technische Analysen und Popularitätsmessung drei Jahre gespeichert. Diese allgemeine Anbieterfrist ist keine Zusicherung einer bestimmten Speicherdauer für API-Anfragen. Die Produktsuche ist ohne Benutzerkonto möglich. Für Produktkorrekturen und die Aufnahme neuer Produkte über HealthBridge benötigst du ein eigenes Open-Food-Facts-Benutzerkonto. Bei freiwilligen Produkteinträgen können Barcode, geprüfte Produktinformationen, Verpackungsfotos und erforderliche Zugangsdaten übermittelt werden. Beiträge und ihre Änderungshistorie sind öffentlich; Benutzerkennungen können öffentlich sein; die Rückverfolgbarkeit der Datenbankbeiträge bleibt laut OFF auch nach Kontolöschung über eine ersetzte eindeutige Kennung erhalten. HealthBridge verwendet die Zugangsdaten für den Beitragsvorgang und speichert sie nicht dauerhaft im Beitragsformular. Vermeide persönliche Informationen in Beiträgen und Fotos. Datenschutzkontakt: privacy@openfoodfacts.org. Rechtsverbindliche französische Fassung: https://fr.openfoodfacts.org/privacy. Vor dem Eintragen bestätigst du die Herkunft der Originalverpackungsdaten, die Rechte an eigenen Fotos, die öffentliche Bereitstellung und die OFF-Nutzungsbedingungen.
 
 ## 5. Lokale Speicherung und Sicherheit
+
+Auf diesem Gerät merkt sich HealthBridge die bestätigte Fassung der Datenschutzerklärung anhand ihrer Version und einer Prüfsumme über beide Sprachfassungen. Diese lokale Einstellung dient dazu, Änderungen beim Start anzuzeigen. Sie erteilt keine Berechtigung und wird beim Löschen der App-Daten entfernt.
 
 HealthBridge speichert Einstellungen, Informationen zur KI-Rückkehr und ein Importjournal lokal. Für die Foto- und PDF-Übergabe können temporäre Dateien entstehen. Das automatische Android-App-Backup ist deaktiviert; dies ist keine Garantie gegen sämtliche gerätespezifischen Übertragungsverfahren. Netzwerkanfragen sind auf verschlüsselte Verbindungen ausgelegt. Geräteschutz und die Sicherheit bewusst gewählter externer Dienste bleiben ebenfalls wichtig.
 
@@ -89,3 +93,9 @@ Kontakt- und Testerdaten werden grundsätzlich direkt von dir erhoben; bei öffe
 ## 8. Änderungen
 
 Vor einer Weiterverarbeitung für einen neuen Zweck informieren wir dich über diesen Zweck und die einschlägigen zusätzlichen Angaben. Die Erklärung wird bei Änderungen der Datenverarbeitung überprüft und erforderlichenfalls aktualisiert. Der jeweils gültige Stand wird mit Datum veröffentlicht.
+
+**Kapitel 2a · Gesundheitstermine.** Die interne Diagnose prüft die Verknüpfungen deiner Praxisdaten in Health Connect.
+
+**Kapitel 3 · KI.** Bei „Andere App …“ zeigt HealthBridge passende Apps an. Erst dein Tipp auf einen Empfänger teilt den Auftrag.
+
+**Kapitel 5 · Speicherung.** Dieses Gerät merkt sich, welche Fassung du bestätigt hast.
