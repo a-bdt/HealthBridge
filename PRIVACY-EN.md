@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.5 · 22 December 2026 · HealthBridge v0.8.0 DEV1 from Build 61
+Version 1.6 · 22 December 2026 · HealthBridge v0.8.0 DEV1 from Build 63
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -34,7 +34,9 @@ HeBri writes selected appointments only after you confirm. Review the details in
 
 ## 3. Optional AI
 
-Manual entry and barcode scanning are available without AI. For optional AI capture, HealthBridge checks on your device which supported apps can receive the required format. You choose the provider. Tapping the provider button passes the request to its app. Use “View request” to read the instructions first.
+AI capture is optional. When preparing a request, HealthBridge checks on the device which directly supported apps can receive the required format. Choose a recipient in the AI app field. “View request” shows the instructions. “Apply” confirms the selection. Only the handoff button starts sharing. A preferred app can be remembered locally. Clear the checkbox and apply the selection to delete this preference.
+
+**Other app …** At your request, HealthBridge opens the Android share sheet with the request. Android may show a preview and list non-AI recipients. Check the destination before tapping it. The selected recipient may process, store and share the content, including health data, under its own terms. Check its privacy information and deletion options. HealthBridge does not remember this selection as a preferred app. A compatible response is not guaranteed. This route shares photos and corrections as PDFs with temporary read access and other requests as text.
 
 HealthBridge creates a PDF locally with instructions, a random request ID and, if selected, a photo. When you create an entry without a photo and the selected app cannot receive PDFs, HealthBridge can send text instead. The external app receives temporary read access to the PDF.
 

@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.5 · 22.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 61
+Version 1.6 · 22.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 63
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -34,7 +34,9 @@ Erst nach deiner Bestätigung schreibt HeBri die ausgewählten Termine in den Ka
 
 ## 3. Optionale KI
 
-Du kannst Mahlzeiten manuell oder per Barcode erfassen. Für die freiwillige KI-Erfassung prüft HealthBridge auf deinem Gerät, welche unterstützten Apps das benötigte Format empfangen können. Du wählst den Anbieter. Mit dem Antippen der Anbieterschaltfläche übergibst du den Auftrag an dessen App. Über „Auftrag anzeigen“ kannst du die Anweisung vorher lesen.
+Die KI-Erfassung ist freiwillig. HealthBridge prüft beim Vorbereiten des Auftrags auf dem Gerät, welche direkt unterstützten Apps das benötigte Format empfangen können. Im Feld „KI-App“ wählst du den Empfänger. „Auftrag anzeigen“ zeigt die Anweisung. „Übernehmen“ bestätigt die Auswahl. Erst die Übergabeschaltfläche startet die Weitergabe. Die bevorzugte App kann lokal gemerkt werden. Entferne das Häkchen und bestätige die Auswahl, um diese Einstellung zu löschen.
+
+**Andere App …** Auf deinen Wunsch öffnet HealthBridge die Android-Teilen-Ansicht mit dem Auftrag. Android kann eine Vorschau und auch Empfänger ohne KI anzeigen. Prüfe die Ziel-App vor dem Antippen. Der gewählte Empfänger kann die Inhalte einschließlich Gesundheitsdaten nach seinen eigenen Bedingungen verarbeiten, speichern und weitergeben. Prüfe seine Datenschutzhinweise und Löschmöglichkeiten. HealthBridge speichert diese Auswahl nicht als bevorzugte App. Eine passende Rückgabe ist nicht gewährleistet. Bei diesem Weg werden Fotos und Korrekturen als PDF mit vorübergehendem Lesezugriff übergeben, sonst wird Text geteilt.
 
 HealthBridge erstellt lokal eine PDF mit Anweisung, zufälliger Auftragskennung und gegebenenfalls einem von dir ausgewählten Foto. Bei einer neuen Erfassung ohne Foto kann die Übergabe als Text erfolgen, wenn die gewählte App keine PDF empfangen kann. Die externe App erhält für die PDF einen vorübergehenden Lesezugriff.
 
