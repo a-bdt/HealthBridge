@@ -14,11 +14,11 @@
 
 ## What you can do with HealthBridge
 
-**Android · v0.8.0 DEV1 · Build 61 · 22 December 2026 · Internal testing**
+**Android · v0.8.0 DEV1 · Build 62 · 22 December 2026 · Internal testing**
 
 Record a meal for Health Connect or turn a treatment plan into calendar events. Both modules let you review the details before saving. External AI is optional.
 
-**Deutsch** · Mit HealthBridge kannst du Mahlzeiten für Health Connect erfassen und Behandlungstermine im Android-Kalender organisieren. Du prüfst die Vorschau und entscheidest, was gespeichert wird. [Was wir auf dem Fold getestet haben](RELEASE-NOTES-Build61.md)
+**Deutsch** · Mit HealthBridge kannst du Mahlzeiten für Health Connect erfassen und Behandlungstermine im Android-Kalender organisieren. Du prüfst die Vorschau und entscheidest, was gespeichert wird. [Was wir auf dem Fold getestet haben](RELEASE-NOTES-Build62.md)
 
 [Development history](CHANGELOG.md) · [Privacy in English](PRIVACY-EN.md) · [Datenschutz](PRIVACY-DE.md)
 
@@ -137,6 +137,6 @@ We welcome your interest, suggestions and constructive feedback.
 
 ## Android source code
 
-Build 61 is the current internal test build. The public source snapshot below is older and cannot reproduce Build 61.
+Build 62 is the current internal test build. The public source snapshot below is older and cannot reproduce Build 62.
 
 The original [Android application source and build configuration](android/) for v0.7.2 DEV1, Build 21, are available under the [GNU Affero General Public License, version 3 or later](android/LICENSE). Earlier Apache releases retain their [original license](android/LICENSE-APACHE-2.0). See the [third-party and asset notices](android/THIRD_PARTY_NOTICES.md) for scope and attribution. See the [development changelog](CHANGELOG.md) for the history of the internal builds.
