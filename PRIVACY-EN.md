@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.4 · 21 December 2026 · HealthBridge v0.8.0 DEV1 from Build 56
+Version 1.5 · 22 December 2026 · HealthBridge v0.8.0 DEV1 from Build 61
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -30,7 +30,7 @@ HeBri writes selected appointments only after you confirm. Review the details in
 
 **Other apps.** Opening an event passes its reference to the calendar app. Navigation passes the address to the map app. Opening the dialer passes the number to the phone app. HeBri does not place a call. For optional AI capture, the request and an attached photo of an appointment slip may contain health information. Remove unnecessary details before sharing. See section 3 and the providers’ privacy notices.
 
-**Storage and deletion.** Depending on device support, your choices and permissions, practice details may be stored in app storage or via Medical Records in Health Connect. Revoking calendar access stops further app access. Existing entries remain. Delete calendar entries in your calendar and Health Connect data separately in Health Connect. Clearing app data removes local settings and references. Copies held by calendar or AI providers may remain.
+**Storage and deletion.** You confirm practice favorites separately from appointments. The preview shows the storage location. When Medical Records is available and authorized, HealthBridge saves the clinician, practice and specialty to its own Health Connect source. The address and technical reference stay in private app storage. Without access, new favorites are saved locally, including when access is lost before writing and the preview disclosed this fallback. If a write is unconfirmed, the reference is kept for review without making a local replacement copy of the clinician details. Favorites exclude phone numbers, preparation notes and appointments. Existing favorites are never moved automatically. Remove a favorite under “Practice favorites”. Removing a Health Connect favorite requires access. The local address and reference are removed only after deletion of the associated records is confirmed. Drafts and calendars remain independent. Revoking calendar access stops further app access. Existing entries remain. Delete calendar entries in your calendar and Health Connect data separately in Health Connect. Clearing app data removes local settings and references. Copies held by calendar or AI providers may remain.
 
 ## 3. Optional AI
 

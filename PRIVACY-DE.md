@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.4 · 21.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 56
+Version 1.5 · 22.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 61
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -30,7 +30,7 @@ Erst nach deiner Bestätigung schreibt HeBri die ausgewählten Termine in den Ka
 
 **Weitere Apps.** Wenn du einen Termin öffnest, erhält die Kalender-App den Verweis auf den Termin. Für die Navigation wird die Adresse an die Karten-App übergeben, für die Wählansicht die Nummer an die Telefon-App. HeBri löst keinen Anruf aus. Bei der freiwilligen KI-Erfassung können der Auftrag und ein mitgesendetes Foto des Terminzettels Gesundheitsdaten enthalten. Entferne nicht benötigte Angaben vor der Weitergabe. Beachte Abschnitt 3 und die Datenschutzinformationen der gewählten Anbieter.
 
-**Speicherorte und Löschen.** Je nach Geräteunterstützung, Auswahl und Berechtigung können Praxisdaten im App-Speicher oder über Medical Records in Health Connect gespeichert werden. Das Entziehen der Kalenderberechtigung sperrt den weiteren Zugriff der App. Es löscht keine vorhandenen Einträge. Entferne Kalendereinträge im Kalender und Daten in Health Connect dort gesondert. Das Löschen der App-Daten entfernt lokale Einstellungen und Verweise. Kopien bei Kalender- oder KI-Anbietern können bestehen bleiben.
+**Speicherorte und Löschen.** Praxisfavoriten bestätigst du getrennt vom Termin. Die Vorschau zeigt den Speicherort. Bei verfügbarer und freigegebener Funktion Medical Records speichert HealthBridge Arzt, Praxis und Fachrichtung in der eigenen Quelle in Health Connect. Adresse und technische Zuordnung bleiben im privaten App-Speicher. Ohne Zugriff wird ein neuer Favorit lokal gespeichert, auch wenn der Zugriff vor dem Schreiben entfällt und die Vorschau diesen Fall nennt. Bei unklarem Schreibergebnis bleibt die Zuordnung zur Prüfung bestehen. Es entsteht keine lokale Ersatzkopie der Arztdaten. Telefonnummer, Vorbereitung und Termine gehören nicht zum Favoriten. Bestehende Favoriten werden nicht automatisch übertragen. Entferne einen Favoriten unter „Praxisfavoriten“. Für Health-Connect-Favoriten ist dazu Zugriff erforderlich. Lokale Adresse und Zuordnung werden erst nach bestätigter Entfernung der zugehörigen Daten gelöscht. Entwürfe und Kalender bleiben unabhängig. Das Entziehen der Kalenderberechtigung sperrt den weiteren Zugriff der App. Es löscht keine vorhandenen Einträge. Entferne Kalendereinträge im Kalender und Daten in Health Connect dort gesondert. Das Löschen der App-Daten entfernt lokale Einstellungen und Verweise. Kopien bei Kalender- oder KI-Anbietern können bestehen bleiben.
 
 ## 3. Optionale KI
 
