@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.11 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 72
+Version 1.12 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 73
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -82,7 +82,7 @@ Die Preisvorschau in Build 56 zeigt lokal hinterlegte Beträge. Sie übermittelt
 
 ## 5a. Freiwillige Fehlerberichte
 
-Unter „Fehler melden“ kannst du lokal eine Vorschau erstellen. Die Kurzfassung enthält App-Version, Build, Android-API und einen technischen Funktions- oder Fehlercode. Auf Wunsch enthält der ausführliche Bericht zusätzlich Geräte- und Anzeigedaten, Speicher und RAM, Zeitangaben, App- und Modulstatus, Health-Connect- und Berechtigungsstatus, Speicherziele, technische Fehler und den Status der letzten Mahlzeitspeicherung sowie verfügbare Test-, Kauf- und Freischaltungsinformationen. Die Vorschau enthält keine Mahlzeiten, Termine, Gerätekennungen, Bestellnummern oder Kauftokens.
+Unter „Fehler melden“ kannst du lokal eine Vorschau erstellen. Die Kurzfassung enthält App-Version, Build, Android-API und einen technischen Funktions- oder Fehlercode. Auf Wunsch enthält der ausführliche Bericht zusätzlich Geräte- und Anzeigedaten, Speicher und RAM, Zeitangaben, App- und Modulstatus, Health-Connect- und Berechtigungsstatus, Speicherziele, technische Fehler und den Status der letzten Mahlzeitspeicherung sowie verfügbare Test-, Kauf- und Freischaltungsinformationen. Die Vorschau enthält keine Mahlzeiten, Termine, Gerätekennungen, Bestellnummern oder Kauftokens. Die Auswahl von Anliegen und Bereich bestimmt, welche Angaben erscheinen. Kauf- und Freischaltungsdetails sowie Angaben zur Installation und ersten Erkennung der Module kannst du getrennt auswählen.
 
 HeBri merkt sich lokal, wann ein Modul erstmals erkannt wurde, bis die App-Daten gelöscht werden. Der letzte erfasste Fehler und Speicherstatus bleiben für die Sitzung im Arbeitsspeicher. Für einen Anhang erhält die ausgewählte Mail-App Leserechte an einer temporären Kopie. HeBri entfernt diese beim nächsten regulären Start nach 24 Stunden, sofern sie noch im Cache liegt. Exportierte Dateien verwaltest du selbst. Der gewählte Speicherort kann ein Cloud-Dienst sein.
 
