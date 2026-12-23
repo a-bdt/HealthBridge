@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.8 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 65
+Version 1.9 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 69
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -13,6 +13,8 @@ Andreas Behrendt, HealthBridge by abdt, c/o Autorenglück #99546, Albert-Einstei
 ## 2. Daten und Health Connect
 
 Das Ernährungsmodul verarbeitet Mahlzeitenbezeichnungen, Zeitpunkte, Mahlzeitentypen, Nährwerte und Flüssigkeitsangaben sowie gegebenenfalls Texte und Fotos. Health Connect ermöglicht berechtigungsabhängiges Lesen und Schreiben von Ernährungs- und Flüssigkeitsdaten. Beim Öffnen der Ernährungsstartseite liest HealthBridge mit den erteilten Berechtigungen eigene Einträge aus Health Connect und zeigt sie nach Tagen sortiert an. Für diese Liste wird keine zusätzliche dauerhafte Kopie angelegt. Neue Einträge werden nach Bestätigung gespeichert. Die Verwaltung eigener Einträge umfasst auch deren Löschung. Berechtigungen können in Android widerrufen werden; dies löscht vorhandene Datensätze nicht automatisch.
+
+**Offene Speicherversuche.** Wenn du eine Mahlzeit oder ein Getränk zum Speichern bestätigst, hält das lokale Importjournal die bestätigten Formularwerte einschließlich Name, Zeitpunkt, Mahlzeittyp, Nährwerten und Trinkmenge sowie technische Kennungen fest. Falls der Vorgang unterbrochen wird, bleiben diese Angaben über die 15 Minuten des Entwurfs hinaus verfügbar. Wenn du erneut speicherst, prüft HealthBridge mit deiner Leseberechtigung eigene Einträge in Health Connect rund um den ursprünglichen Zeitpunkt. Dabei vergleicht die App die Kennungen, um doppelte Einträge zu vermeiden. Fehlt der Lesezugriff, fragt die App danach. Nach erfolgreichem Abschluss entfernt die App die Formularwerte aus dem Journal. Technische Kennungen, Zeitangaben und der Speicherstatus dienen weiter dem Abgleich. Über den Journalabgleich kannst du offene Versuche ohne zugehörigen Eintrag verwerfen, sofern die vollständige eigene Historie verfügbar ist.
 
 Wenn du ein HealthBridge-Widget auf dem Startbildschirm platzierst, kann es mit deiner jeweiligen Leseberechtigung die heutige Schrittzahl, aufgenommene Energie (kcal) oder erfasste Flüssigkeitsmenge (ml) aus Health Connect anzeigen. HealthBridge berechnet bzw. liest diese Tageswerte auf dem Gerät. Die angezeigten Werte sind über den Android-Startbildschirm sichtbar. HealthBridge sendet sie für die Widget-Anzeige nicht an einen Server. Wenn dein Gerät das Lesen im Hintergrund unterstützt und du es ausdrücklich erlaubst, kann das Widget auch bei geschlossener App aktualisiert werden. Du kannst die Berechtigungen in Health Connect widerrufen oder das Widget vom Startbildschirm entfernen. Ein Widerruf löscht die ursprünglich in Health Connect gespeicherten Einträge nicht. Bereits angezeigte Werte können bis zur Aktualisierung des Widgets sichtbar bleiben.
 
@@ -94,6 +96,4 @@ Kontakt- und Testerdaten werden grundsätzlich direkt von dir erhoben; bei öffe
 
 Vor einer Weiterverarbeitung für einen neuen Zweck informieren wir dich über diesen Zweck und die einschlägigen zusätzlichen Angaben. Die Erklärung wird bei Änderungen der Datenverarbeitung überprüft und erforderlichenfalls aktualisiert. Der jeweils gültige Stand wird mit Datum veröffentlicht.
 
-**Kapitel 2 · Ernährung.** Auf der Startseite siehst du deine eigenen Mahlzeiten und Getränke jetzt direkt. Dafür liest HealthBridge mit deinen bisherigen Leserechten die Einträge aus Health Connect. Die Liste wird nicht zusätzlich dauerhaft gespeichert.
-
-**Kapitel 2a und 5.** Wir verwenden jetzt durchgehend den Namen HealthBridge.
+**Kapitel 2 · Ernährung.** Bei einem erneuten Speicherversuch prüft HealthBridge mit deiner Erlaubnis, welche eigenen Einträge bereits vorhanden sind. Wir erklären, was das lokale Importjournal dafür aufbewahrt.

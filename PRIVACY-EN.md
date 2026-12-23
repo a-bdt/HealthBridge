@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.8 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 65
+Version 1.9 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 69
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -13,6 +13,8 @@ Andreas Behrendt, HealthBridge by abdt, c/o Autorenglück #99546, Albert-Einstei
 ## 2. Data and Health Connect
 
 The nutrition module processes meal names, timestamps, meal types, nutritional values and fluid intake, and where applicable text and photos. Health Connect enables permission-based reading and writing of nutrition and hydration records. When you open the nutrition home screen, HealthBridge uses granted permissions to read its own entries from Health Connect and show them by day. No additional permanent copy is made for this list. New records are saved after confirmation. Management of own records includes deletion. Permissions can be revoked in Android; this does not automatically delete existing records.
+
+**Pending saves.** When you confirm a meal or drink for saving, the local import journal records the confirmed form values including name, time, meal type, nutrients and fluid intake, along with technical identifiers. If saving is interrupted, this information remains available beyond the 15-minute draft period. When you retry, HealthBridge uses your read permission to check its own Health Connect records around the original time. It compares identifiers to help prevent duplicate entries. If read access is missing, the app requests it. On successful completion the app removes the form values from the journal. Technical identifiers, timing information and save status remain for reconciliation. If the full history of the app’s records is available, journal reconciliation lets you discard pending attempts with no matching record.
 
 If you place a HealthBridge widget on your home screen, it can display today's step count, energy intake (kcal), or recorded fluid intake (ml) from Health Connect if you grant the corresponding read permission. HealthBridge reads or calculates these daily totals on your device. The values are visible on the Android home screen. HealthBridge does not send them to a server to display the widgets. If your device supports background reading and you explicitly allow it, the widget can also refresh while the app is closed. You can revoke permissions in Health Connect or remove the widget from your home screen. Revoking access does not delete the original records stored in Health Connect. Values already displayed may remain visible until the widget refreshes.
 
@@ -94,6 +96,4 @@ Contact and tester data are generally collected directly from you; for public fe
 
 Before further processing for a new purpose, we inform you of that purpose and the relevant additional information. This policy is reviewed when processing changes and updated where necessary. The applicable version will be published with its date.
 
-**Section 2 · Nutrition.** Your own meals and drinks now appear directly on the home screen. HealthBridge uses existing read permissions to retrieve them from Health Connect without storing a separate permanent copy of the list.
-
-**Section 2a and Section 5.** We now use the full name HealthBridge throughout.
+**Section 2 · Nutrition.** When you retry a save, HealthBridge uses your permission to check which of its own records already exist. We explain what the local import journal retains for this check.

@@ -4,9 +4,15 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 68)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 69)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 69 · Internal testing
+
+[Release notes in German](RELEASE-NOTES-Build69.md)
+
+When you retry an interrupted nutrition save, HealthBridge checks its own Health Connect records first. It skips a second write when all expected records are present and stops if the result is ambiguous. A single meal card opens the food list. Saving returns you to the overview, and the favorites star sits on the right in both modules.
 
 ## v0.8.0 DEV1 · Build 68 · Internal testing
 
