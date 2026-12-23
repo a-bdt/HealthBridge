@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.9 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 69
+Version 1.10 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 70
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -21,6 +21,8 @@ If you place a HealthBridge widget on your home screen, it can display today's s
 Other apps you authorise may independently read, analyse, export or synchronise Health Connect data with cloud services. HealthBridge does not control these independent operations. The respective providers’ privacy policies apply. HealthBridge remains responsible for its own processing operations.
 
 ## 2a. Health appointments
+
+While visible, the agenda responds to Android calendar change notifications by querying HealthBridge appointments again. During a display change the app may temporarily retain the selected calendar and open preview options in memory.
 
 An appointment can reveal health information. Depending on your input, HealthBridge processes dates, times, duration, recurrence, specialty, practice, clinician, address, phone number and preparation notes. You can resume a locally saved draft for up to 15 minutes. Restarting your device ends this option.
 
@@ -74,6 +76,8 @@ HealthBridge stores the status and timestamps of the internal trial and, where a
 
 Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
 
+After exporting, HealthBridge reads the selected file again to compare its contents. Before restoring, it checks record identifiers against its own Health Connect entries. After writing, it checks which identifiers are present. An existing identifier is skipped even if the corresponding values have changed. Appointments, favorites, drafts and settings are excluded from this backup.
+
 The price preview in Build 56 displays locally stored amounts. It sends no payment data and cannot initiate purchases.
 
 ## 6. Contact, deletion and rights
@@ -96,4 +100,4 @@ Contact and tester data are generally collected directly from you; for public fe
 
 Before further processing for a new purpose, we inform you of that purpose and the relevant additional information. This policy is reviewed when processing changes and updated where necessary. The applicable version will be published with its date.
 
-**Section 2 · Nutrition.** When you retry a save, HealthBridge uses your permission to check which of its own records already exist. We explain what the local import journal retains for this check.
+**Section 2a and Section 5.** We explain agenda refreshes, keeping the calendar preview during display changes and the checks performed during backup and recovery.

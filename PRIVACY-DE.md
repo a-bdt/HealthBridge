@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.9 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 69
+Version 1.10 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 70
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -21,6 +21,8 @@ Wenn du ein HealthBridge-Widget auf dem Startbildschirm platzierst, kann es mit 
 Andere von dir autorisierte Apps können Daten aus Health Connect eigenständig lesen, analysieren, exportieren oder mit Cloud-Diensten synchronisieren. HealthBridge steuert diese eigenständigen Vorgänge nicht. Für sie gelten die Datenschutzbestimmungen der jeweiligen Anbieter. Die Verantwortung für die eigenen Verarbeitungsvorgänge von HealthBridge bleibt unberührt.
 
 ## 2a. Gesundheitstermine
+
+Die sichtbare Agenda reagiert auf Änderungsmeldungen des Android-Kalenders. Für die Aktualisierung fragt HealthBridge seine eigenen Termine erneut ab. Bei einem Displaywechsel kann die App die Kalenderauswahl und die Optionen einer offenen Vorschau vorübergehend im Arbeitsspeicher behalten.
 
 Ein Termin kann Rückschlüsse auf deine Gesundheit zulassen. Je nach Eingabe verarbeitet HealthBridge Datum, Uhrzeit, Dauer, Wiederholungen, Fachrichtung, Praxis, behandelnde Person, Anschrift, Telefonnummer und Hinweise zur Vorbereitung. Ein lokal zwischengespeicherter Entwurf kann bis zu 15 Minuten lang wieder aufgenommen werden. Ein Geräteneustart beendet diese Möglichkeit.
 
@@ -74,6 +76,8 @@ HealthBridge speichert den Zustand und die Zeitpunkte der internen Testphase sow
 
 Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. Die JSON-Sicherungsdatei ist nicht durch HealthBridge verschlüsselt. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
 
+Nach dem Export liest HealthBridge die gewählte Datei zum Vergleich noch einmal ein. Vor der Wiederherstellung vergleicht die App die Kennungen mit eigenen Einträgen in Health Connect. Nach dem Schreiben prüft sie, welche Kennungen vorhanden sind. Eine bereits vorhandene Kennung wird übersprungen, auch wenn sich die zugehörigen Werte geändert haben. Termine, Favoriten, Entwürfe und Einstellungen gehören nicht zu dieser Sicherung.
+
 Die Preisvorschau in Build 56 zeigt lokal hinterlegte Beträge. Sie übermittelt keine Zahlungsdaten und löst keinen Kauf aus.
 
 ## 6. Kontakt, Löschung und Rechte
@@ -96,4 +100,4 @@ Kontakt- und Testerdaten werden grundsätzlich direkt von dir erhoben; bei öffe
 
 Vor einer Weiterverarbeitung für einen neuen Zweck informieren wir dich über diesen Zweck und die einschlägigen zusätzlichen Angaben. Die Erklärung wird bei Änderungen der Datenverarbeitung überprüft und erforderlichenfalls aktualisiert. Der jeweils gültige Stand wird mit Datum veröffentlicht.
 
-**Kapitel 2 · Ernährung.** Bei einem erneuten Speicherversuch prüft HealthBridge mit deiner Erlaubnis, welche eigenen Einträge bereits vorhanden sind. Wir erklären, was das lokale Importjournal dafür aufbewahrt.
+**Kapitel 2a und 5.** Wir erläutern die Aktualisierung der Agenda, den Erhalt der Kalendervorschau beim Displaywechsel und die Prüfungen beim Sichern und Wiederherstellen.
