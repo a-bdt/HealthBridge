@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.10 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 70
+Version 1.11 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 72
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -80,6 +80,14 @@ Nach dem Export liest HealthBridge die gewählte Datei zum Vergleich noch einmal
 
 Die Preisvorschau in Build 56 zeigt lokal hinterlegte Beträge. Sie übermittelt keine Zahlungsdaten und löst keinen Kauf aus.
 
+## 5a. Freiwillige Fehlerberichte
+
+Unter „Fehler melden“ kannst du lokal eine Vorschau erstellen. Die Kurzfassung enthält App-Version, Build, Android-API und einen technischen Funktions- oder Fehlercode. Auf Wunsch enthält der ausführliche Bericht zusätzlich Geräte- und Anzeigedaten, Speicher und RAM, Zeitangaben, App- und Modulstatus, Health-Connect- und Berechtigungsstatus, Speicherziele, technische Fehler und den Status der letzten Mahlzeitspeicherung sowie verfügbare Test-, Kauf- und Freischaltungsinformationen. Die Vorschau enthält keine Mahlzeiten, Termine, Gerätekennungen, Bestellnummern oder Kauftokens.
+
+HeBri merkt sich lokal, wann ein Modul erstmals erkannt wurde, bis die App-Daten gelöscht werden. Der letzte erfasste Fehler und Speicherstatus bleiben für die Sitzung im Arbeitsspeicher. Für einen Anhang erhält die ausgewählte Mail-App Leserechte an einer temporären Kopie. HeBri entfernt diese beim nächsten regulären Start nach 24 Stunden, sofern sie noch im Cache liegt. Exportierte Dateien verwaltest du selbst. Der gewählte Speicherort kann ein Cloud-Dienst sein.
+
+Du entscheidest, ob du eine Nachricht an app.healthbridge@gmail.com sendest. Die Mail-App erhält den Entwurf beim Öffnen und kann ihn synchronisieren. Das GitHub-Formular ist öffentlich. GitHub erhält beim Öffnen Verbindungsdaten und lädt Dateien schon beim Anhängen hoch. Verwende dort nur die Kurzfassung und erfundene Beispiele. HeBri sendet keinen Bericht automatisch. Du kannst beide Kontaktwege ohne Datei nutzen.
+
 ## 6. Kontakt, Löschung und Rechte
 
 Bei Kontaktaufnahme werden die von dir übermittelten Informationen zur Bearbeitung deiner Anfrage verwendet. GitHub und Instagram sind externe Dienste. Öffentliche Fehlermeldungen dürfen keine persönlichen Gesundheitsdaten oder Zugangsdaten enthalten. Lokale App-Daten können über Android gelöscht werden; die Deinstallation löscht Health-Connect-Datensätze nicht automatisch. Für externe Dienste gelten deren Löschverfahren. Soweit die DSGVO anwendbar ist, bestehen unter ihren jeweiligen Voraussetzungen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, jederzeitigen Widerruf einer Einwilligung ohne Auswirkung auf die Rechtmäßigkeit der vorherigen Verarbeitung und Beschwerde bei einer Aufsichtsbehörde. Kontakt: app.healthbridge@gmail.com. Für die Bearbeitung gewöhnlicher Kontaktanfragen und technischer Rückmeldungen stützen wir uns auf unser berechtigtes Interesse an Support und Fehlerbehebung (Art. 6 Abs. 1 lit. f DSGVO), soweit keine andere Rechtsgrundlage einschlägig ist. Bitte sende keine Gesundheitsdaten. Für E-Mail und Projektkommunikation nutzen wir Google Gmail und Drive; öffentliche Beiträge können über GitHub verarbeitet werden. Anbieter können Daten außerhalb des EWR verarbeiten. Anbieterinformationen: https://policies.google.com/privacy ; https://policies.google.com/privacy/frameworks ; https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement . Beschwerdemöglichkeit insbesondere beim Bayerischen Landesamt für Datenschutzaufsicht: https://www.lda.bayern.de/de/beschwerde.html .
@@ -100,4 +108,4 @@ Kontakt- und Testerdaten werden grundsätzlich direkt von dir erhoben; bei öffe
 
 Vor einer Weiterverarbeitung für einen neuen Zweck informieren wir dich über diesen Zweck und die einschlägigen zusätzlichen Angaben. Die Erklärung wird bei Änderungen der Datenverarbeitung überprüft und erforderlichenfalls aktualisiert. Der jeweils gültige Stand wird mit Datum veröffentlicht.
 
-**Kapitel 2a und 5.** Wir erläutern die Aktualisierung der Agenda, den Erhalt der Kalendervorschau beim Displaywechsel und die Prüfungen beim Sichern und Wiederherstellen.
+**Kapitel 5a.** Neue freiwillige Fehlerberichte, lokale Vorschau und Kontaktwege.

@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.10 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 70
+Version 1.11 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 72
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -80,6 +80,14 @@ After exporting, HealthBridge reads the selected file again to compare its conte
 
 The price preview in Build 56 displays locally stored amounts. It sends no payment data and cannot initiate purchases.
 
+## 5a. Optional problem reports
+
+Use “Report a problem” to preview a report locally. The short report contains the app version, build, Android API level and a technical feature or error code. Optional details include device and display data, storage and RAM, dates, app and module status, Health Connect and permission status, storage destinations, technical errors, the status of the last meal save and available trial, purchase and unlock information. Reports exclude meal and appointment contents, device identifiers, order numbers and purchase tokens.
+
+HeBri stores the first observed date of each module locally until app data is cleared. The latest recorded error and save status remain in memory for the session. For attachments, the chosen email app receives read access to a temporary copy. HeBri removes cached copies at the next regular launch after 24 hours. You manage exported files. Your chosen storage location may be a cloud service.
+
+You decide whether to send a message to app.healthbridge@gmail.com. Your email app receives the draft when opened and may sync it. The GitHub form is public. GitHub receives connection data when opened and uploads files as soon as you attach them. Use only the short report and fictional examples there. HeBri never sends reports automatically. Both contact methods work without a file.
+
 ## 6. Contact, deletion and rights
 
 Information you submit when contacting us is used to handle your enquiry. GitHub and Instagram are external services. Public issue reports must not contain personal health data or credentials. Local app data can be cleared through Android; uninstalling does not automatically delete Health Connect records. External services have their own deletion procedures. Where the GDPR applies, subject to its conditions, rights include access, rectification, erasure, restriction, portability, objection, withdrawal of consent at any time without affecting the lawfulness of prior processing and complaints to a supervisory authority. Contact: app.healthbridge@gmail.com. For ordinary enquiries and technical feedback, we rely on our legitimate interest in support and troubleshooting (Article 6(1)(f) GDPR), unless another legal basis applies. Please do not send health data. We use Google Gmail and Drive for email and project communication; public contributions may be processed via GitHub. Providers may process data outside the EEA. Provider information: https://policies.google.com/privacy ; https://policies.google.com/privacy/frameworks ; https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement . Complaints may in particular be submitted to the Bavarian Data Protection Authority: https://www.lda.bayern.de/de/beschwerde.html .
@@ -100,4 +108,4 @@ Contact and tester data are generally collected directly from you; for public fe
 
 Before further processing for a new purpose, we inform you of that purpose and the relevant additional information. This policy is reviewed when processing changes and updated where necessary. The applicable version will be published with its date.
 
-**Section 2a and Section 5.** We explain agenda refreshes, keeping the calendar preview during display changes and the checks performed during backup and recovery.
+**Section 5a.** New optional problem reports, local preview and contact options.
