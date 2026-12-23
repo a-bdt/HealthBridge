@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.7 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 64
+Version 1.8 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 65
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -12,7 +12,7 @@ Andreas Behrendt, HealthBridge by abdt, c/o Autorenglück #99546, Albert-Einstei
 
 ## 2. Daten und Health Connect
 
-Das Ernährungsmodul verarbeitet Mahlzeitenbezeichnungen, Zeitpunkte, Mahlzeitentypen, Nährwerte und Flüssigkeitsangaben sowie gegebenenfalls Texte und Fotos. Health Connect ermöglicht berechtigungsabhängiges Lesen und Schreiben von Ernährungs- und Flüssigkeitsdaten. Neue Einträge werden nach Bestätigung gespeichert. Die Verwaltung eigener Einträge umfasst auch deren Löschung. Berechtigungen können in Android widerrufen werden; dies löscht vorhandene Datensätze nicht automatisch.
+Das Ernährungsmodul verarbeitet Mahlzeitenbezeichnungen, Zeitpunkte, Mahlzeitentypen, Nährwerte und Flüssigkeitsangaben sowie gegebenenfalls Texte und Fotos. Health Connect ermöglicht berechtigungsabhängiges Lesen und Schreiben von Ernährungs- und Flüssigkeitsdaten. Beim Öffnen der Ernährungsstartseite liest HealthBridge mit den erteilten Berechtigungen eigene Einträge aus Health Connect und zeigt sie nach Tagen sortiert an. Für diese Liste wird keine zusätzliche dauerhafte Kopie angelegt. Neue Einträge werden nach Bestätigung gespeichert. Die Verwaltung eigener Einträge umfasst auch deren Löschung. Berechtigungen können in Android widerrufen werden; dies löscht vorhandene Datensätze nicht automatisch.
 
 Wenn du ein HealthBridge-Widget auf dem Startbildschirm platzierst, kann es mit deiner jeweiligen Leseberechtigung die heutige Schrittzahl, aufgenommene Energie (kcal) oder erfasste Flüssigkeitsmenge (ml) aus Health Connect anzeigen. HealthBridge berechnet bzw. liest diese Tageswerte auf dem Gerät. Die angezeigten Werte sind über den Android-Startbildschirm sichtbar. HealthBridge sendet sie für die Widget-Anzeige nicht an einen Server. Wenn dein Gerät das Lesen im Hintergrund unterstützt und du es ausdrücklich erlaubst, kann das Widget auch bei geschlossener App aktualisiert werden. Du kannst die Berechtigungen in Health Connect widerrufen oder das Widget vom Startbildschirm entfernen. Ein Widerruf löscht die ursprünglich in Health Connect gespeicherten Einträge nicht. Bereits angezeigte Werte können bis zur Aktualisierung des Widgets sichtbar bleiben.
 
@@ -20,15 +20,15 @@ Andere von dir autorisierte Apps können Daten aus Health Connect eigenständig 
 
 ## 2a. Gesundheitstermine
 
-Ein Termin kann Rückschlüsse auf deine Gesundheit zulassen. Je nach Eingabe verarbeitet HeBri Datum, Uhrzeit, Dauer, Wiederholungen, Fachrichtung, Praxis, behandelnde Person, Anschrift, Telefonnummer und Hinweise zur Vorbereitung. Ein lokal zwischengespeicherter Entwurf kann bis zu 15 Minuten lang wieder aufgenommen werden. Ein Geräteneustart beendet diese Möglichkeit.
+Ein Termin kann Rückschlüsse auf deine Gesundheit zulassen. Je nach Eingabe verarbeitet HealthBridge Datum, Uhrzeit, Dauer, Wiederholungen, Fachrichtung, Praxis, behandelnde Person, Anschrift, Telefonnummer und Hinweise zur Vorbereitung. Ein lokal zwischengespeicherter Entwurf kann bis zu 15 Minuten lang wieder aufgenommen werden. Ein Geräteneustart beendet diese Möglichkeit.
 
-**Kalender und Agenda.** Mit deiner Berechtigung liest HeBri die verfügbaren Kalender und fragt für die Agenda Einträge und Serienvorkommen ab. Dazu gehören auch Titel, Zeiten, Ort und Beschreibung, etwa um nach einer Änderung zusammengehörige Termine zu finden. Der Android-Kalenderzugriff ist technisch weiter als der Inhalt der HeBri-Agenda. Wenn du dir einen Kalender merken lässt, speichert die App dessen Kennung, Namen und gegebenenfalls das Google-Konto lokal.
+**Kalender und Agenda.** Mit deiner Berechtigung liest HealthBridge die verfügbaren Kalender und fragt für die Agenda Einträge und Serienvorkommen ab. Dazu gehören auch Titel, Zeiten, Ort und Beschreibung, etwa um nach einer Änderung zusammengehörige Termine zu finden. Der Android-Kalenderzugriff ist technisch weiter als der Inhalt der HealthBridge-Agenda. Wenn du dir einen Kalender merken lässt, speichert die App dessen Kennung, Namen und gegebenenfalls das Google-Konto lokal.
 
-Erst nach deiner Bestätigung schreibt HeBri die ausgewählten Termine in den Kalender. Prüfe in der Vorschau, welche Angaben du übernimmst, insbesondere Telefonnummer und Vorbereitung. Eine technische Kennung in der Beschreibung und lokale Verweise helfen, Termine wiederzufinden. Wer Zugriff auf den Kalender hat, kann je nach Freigabe auch diese Angaben sehen. Wähle bei sensiblen Terminen einen geeigneten Kalender.
+Erst nach deiner Bestätigung schreibt HealthBridge die ausgewählten Termine in den Kalender. Prüfe in der Vorschau, welche Angaben du übernimmst, insbesondere Telefonnummer und Vorbereitung. Eine technische Kennung in der Beschreibung und lokale Verweise helfen, Termine wiederzufinden. Wer Zugriff auf den Kalender hat, kann je nach Freigabe auch diese Angaben sehen. Wähle bei sensiblen Terminen einen geeigneten Kalender.
 
-**Synchronisierung.** Je nach Kontoeinstellungen kann der Kalenderanbieter Einträge auf seine Server und weitere Geräte übertragen. Wenn du bei einem Google-Kalender den zusätzlichen Abgleich wählst, bittet HeBri Android nach dem Speichern um eine Synchronisierung des Kalenderkontos. Der Abgleich kann weitere Änderungen dieses Kontos umfassen. Die automatische Synchronisierung kann unabhängig davon stattfinden.
+**Synchronisierung.** Je nach Kontoeinstellungen kann der Kalenderanbieter Einträge auf seine Server und weitere Geräte übertragen. Wenn du bei einem Google-Kalender den zusätzlichen Abgleich wählst, bittet HealthBridge Android nach dem Speichern um eine Synchronisierung des Kalenderkontos. Der Abgleich kann weitere Änderungen dieses Kontos umfassen. Die automatische Synchronisierung kann unabhängig davon stattfinden.
 
-**Weitere Apps.** Wenn du einen Termin öffnest, erhält die Kalender-App den Verweis auf den Termin. Für die Navigation wird die Adresse an die Karten-App übergeben, für die Wählansicht die Nummer an die Telefon-App. HeBri löst keinen Anruf aus. Bei der freiwilligen KI-Erfassung können der Auftrag und ein mitgesendetes Foto des Terminzettels Gesundheitsdaten enthalten. Entferne nicht benötigte Angaben vor der Weitergabe. Beachte Abschnitt 3 und die Datenschutzinformationen der gewählten Anbieter.
+**Weitere Apps.** Wenn du einen Termin öffnest, erhält die Kalender-App den Verweis auf den Termin. Für die Navigation wird die Adresse an die Karten-App übergeben, für die Wählansicht die Nummer an die Telefon-App. HealthBridge löst keinen Anruf aus. Bei der freiwilligen KI-Erfassung können der Auftrag und ein mitgesendetes Foto des Terminzettels Gesundheitsdaten enthalten. Entferne nicht benötigte Angaben vor der Weitergabe. Beachte Abschnitt 3 und die Datenschutzinformationen der gewählten Anbieter.
 
 **Speicherorte und Löschen.** Praxisfavoriten bestätigst du getrennt vom Termin. Die Vorschau zeigt den Speicherort. Bei verfügbarer und freigegebener Funktion Medical Records speichert HealthBridge Arzt, Praxis und Fachrichtung in der eigenen Quelle in Health Connect. Adresse und technische Zuordnung bleiben im privaten App-Speicher. Ohne Zugriff wird ein neuer Favorit lokal gespeichert, auch wenn der Zugriff vor dem Schreiben entfällt und die Vorschau diesen Fall nennt. Bei unklarem Schreibergebnis bleibt die Zuordnung zur Prüfung bestehen. Es entsteht keine lokale Ersatzkopie der Arztdaten. Telefonnummer, Vorbereitung und Termine gehören nicht zum Favoriten. Bestehende Favoriten werden nicht automatisch übertragen. Entferne einen Favoriten unter „Praxisfavoriten“. Für Health-Connect-Favoriten ist dazu Zugriff erforderlich. Lokale Adresse und Zuordnung werden erst nach bestätigter Entfernung der zugehörigen Daten gelöscht. Entwürfe und Kalender bleiben unabhängig. Das Entziehen der Kalenderberechtigung sperrt den weiteren Zugriff der App. Es löscht keine vorhandenen Einträge. Entferne Kalendereinträge im Kalender und Daten in Health Connect dort gesondert. Das Löschen der App-Daten entfernt lokale Einstellungen und Verweise. Kopien bei Kalender- oder KI-Anbietern können bestehen bleiben.
 
@@ -68,7 +68,7 @@ HealthBridge speichert Einstellungen, Informationen zur KI-Rückkehr und ein Imp
 
 Wenn du eine Portion als Favorit speicherst, hält HealthBridge die Bezeichnung, Bezugsmenge, bekannten Werte, gegebenenfalls den Barcode und die Nutzungsstatistik lokal auf deinem Gerät. Du kannst einzelne Favoriten oder die ganze Liste einschließlich der Nutzungsstatistik löschen. Bereits gespeicherte Health-Connect-Einträge bleiben dabei erhalten.
 
-HeBri speichert den Zustand und die Zeitpunkte der internen Testphase sowie gegebenenfalls der Testfreischaltung lokal auf dem Gerät. Die APK enthält die Google-Play-Billing-Bibliothek. Für diese Vorabversion ist kein Play-Kaufprodukt konfiguriert. Kauf und Kaufwiederherstellung über Google Play sind mit diesem Build nicht aktiv.
+HealthBridge speichert den Zustand und die Zeitpunkte der internen Testphase sowie gegebenenfalls der Testfreischaltung lokal auf dem Gerät. Die APK enthält die Google-Play-Billing-Bibliothek. Für diese Vorabversion ist kein Play-Kaufprodukt konfiguriert. Kauf und Kaufwiederherstellung über Google Play sind mit diesem Build nicht aktiv.
 
 Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. Die JSON-Sicherungsdatei ist nicht durch HealthBridge verschlüsselt. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
 
@@ -94,8 +94,6 @@ Kontakt- und Testerdaten werden grundsätzlich direkt von dir erhoben; bei öffe
 
 Vor einer Weiterverarbeitung für einen neuen Zweck informieren wir dich über diesen Zweck und die einschlägigen zusätzlichen Angaben. Die Erklärung wird bei Änderungen der Datenverarbeitung überprüft und erforderlichenfalls aktualisiert. Der jeweils gültige Stand wird mit Datum veröffentlicht.
 
-**Kapitel 2a · Gesundheitstermine.** Die interne Diagnose prüft die Verknüpfungen deiner Praxisdaten in Health Connect.
+**Kapitel 2 · Ernährung.** Auf der Startseite siehst du deine eigenen Mahlzeiten und Getränke jetzt direkt. Dafür liest HealthBridge mit deinen bisherigen Leserechten die Einträge aus Health Connect. Die Liste wird nicht zusätzlich dauerhaft gespeichert.
 
-**Kapitel 3 · KI.** Bei „Andere App …“ zeigt HealthBridge passende Apps an. Erst dein Tipp auf einen Empfänger teilt den Auftrag.
-
-**Kapitel 5 · Speicherung.** Dieses Gerät merkt sich, welche Fassung du bestätigt hast.
+**Kapitel 2a und 5.** Wir verwenden jetzt durchgehend den Namen HealthBridge.

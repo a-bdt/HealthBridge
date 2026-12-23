@@ -4,9 +4,15 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 64)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 65)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 65 · Internal testing
+
+[Release notes in German](RELEASE-NOTES-Build65.md)
+
+Nutrition now shows your HealthBridge entries by day in a scrollable list with an expanded editing view, following the appointment agenda. Nutrition backups, restores and import journal reconciliation are under Settings → Data management in both modules. FAQ filters have larger, separate touch targets. German and English texts use the full HealthBridge name. Privacy policy v1.8 explains when the home screen reads your entries.
 
 ## v0.8.0 DEV1 · Build 64 · Internal testing
 
