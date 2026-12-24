@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.13 · 23 December 2026 · HealthBridge v0.8.0 DEV1 from Build 74
+Version 1.14 · 24 December 2026 · HealthBridge v0.8.0 DEV1 from Build 75
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -68,6 +68,8 @@ Product searches transmit search terms or barcodes to Open Food Facts (OFF); ret
 
 HealthBridge remembers the acknowledged privacy policy on this device using its version and a checksum of both language versions. This local setting lets the app show changes at startup. It grants no permissions and is removed when app data is cleared.
 
+HealthBridge remembers the last display date of the seasonal logo on this device to limit the animation to once a day.
+
 HealthBridge stores settings (including the ID of the last selected module for the next launch), AI return-session information and an import journal locally. Temporary files may be created for photo and PDF sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
 
 If you save a portion as a favorite, HealthBridge stores its name, reference amount, known values, any barcode and usage statistics locally on your device. You can delete individual favorites or clear the entire list, including its usage statistics. This does not delete any existing Health Connect records.
@@ -84,9 +86,9 @@ The price preview in Build 56 displays locally stored amounts. It sends no payme
 
 Use “Contact” to preview a report locally for a bug or help request. The short report contains the app version, build, Android API level and a technical feature or error code. Optional details include device and display data, storage and RAM, dates, app and module status, Health Connect and permission status, storage destinations, technical errors, the status of the last meal save and available trial, purchase and unlock information. Reports exclude meal and appointment contents, device identifiers, order numbers and purchase tokens. Your topic and selected area determine which details appear. You can separately select purchase and access details and information about installation and first detection of modules.
 
-HeBri stores the first observed date of each module locally until app data is cleared. The latest recorded error and save status remain in memory for the session. For attachments, the chosen email app receives read access to a temporary copy. HeBri removes cached copies at the next regular launch after 24 hours. You manage exported files. Your chosen storage location may be a cloud service.
+HealthBridge stores the first observed date of each module locally until app data is cleared. The latest recorded error and save status remain in memory for the session. For attachments, the chosen email app receives read access to a temporary copy. HealthBridge removes cached copies at the next regular launch after 24 hours. You manage exported files. Your chosen storage location may be a cloud service.
 
-You decide whether to send a message to app.healthbridge@gmail.com. Your email app receives the draft when opened and may sync it. The GitHub form is public. GitHub receives connection data when opened and uploads files as soon as you attach them. Use only the short report and fictional examples there. HeBri never sends reports automatically. Both contact methods work without a file.
+You decide whether to send a message to app.healthbridge@gmail.com. Your email app receives the draft when opened and may sync it. The GitHub form is public. GitHub receives connection data when opened and uploads files as soon as you attach them. Use only the short report and fictional examples there. HealthBridge never sends reports automatically. Both contact methods work without a file.
 
 ## 6. Contact, deletion and rights
 

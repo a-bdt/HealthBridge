@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.13 · 23.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 74
+Version 1.14 · 24.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 75
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -68,6 +68,8 @@ Bei der Produktsuche werden Suchbegriffe oder Barcodes an Open Food Facts (OFF) 
 
 Auf diesem Gerät merkt sich HealthBridge die bestätigte Fassung der Datenschutzerklärung anhand ihrer Version und einer Prüfsumme über beide Sprachfassungen. Diese lokale Einstellung dient dazu, Änderungen beim Start anzuzeigen. Sie erteilt keine Berechtigung und wird beim Löschen der App-Daten entfernt.
 
+Für die saisonale Logoanimation merkt sich HealthBridge auf diesem Gerät das letzte Anzeigedatum, damit die Animation höchstens einmal am Tag läuft.
+
 HealthBridge speichert Einstellungen (einschließlich der Kennung des zuletzt gewählten Moduls für den nächsten Start), Informationen zur KI-Rückkehr und ein Importjournal lokal. Für die Foto- und PDF-Übergabe können temporäre Dateien entstehen. Das automatische Android-App-Backup ist deaktiviert; dies ist keine Garantie gegen sämtliche gerätespezifischen Übertragungsverfahren. Netzwerkanfragen sind auf verschlüsselte Verbindungen ausgelegt. Geräteschutz und die Sicherheit bewusst gewählter externer Dienste bleiben ebenfalls wichtig.
 
 Wenn du eine Portion als Favorit speicherst, hält HealthBridge die Bezeichnung, Bezugsmenge, bekannten Werte, gegebenenfalls den Barcode und die Nutzungsstatistik lokal auf deinem Gerät. Du kannst einzelne Favoriten oder die ganze Liste einschließlich der Nutzungsstatistik löschen. Bereits gespeicherte Health-Connect-Einträge bleiben dabei erhalten.
@@ -84,9 +86,9 @@ Die Preisvorschau in Build 56 zeigt lokal hinterlegte Beträge. Sie übermittelt
 
 Unter „Kontakt“ kannst du bei Fehlern und Bedienungsfragen lokal eine Vorschau erstellen. Die Kurzfassung enthält App-Version, Build, Android-API und einen technischen Funktions- oder Fehlercode. Auf Wunsch enthält der ausführliche Bericht zusätzlich Geräte- und Anzeigedaten, Speicher und RAM, Zeitangaben, App- und Modulstatus, Health-Connect- und Berechtigungsstatus, Speicherziele, technische Fehler und den Status der letzten Mahlzeitspeicherung sowie verfügbare Test-, Kauf- und Freischaltungsinformationen. Die Vorschau enthält keine Mahlzeiten, Termine, Gerätekennungen, Bestellnummern oder Kauftokens. Die Auswahl von Anliegen und Bereich bestimmt, welche Angaben erscheinen. Kauf- und Freischaltungsdetails sowie Angaben zur Installation und ersten Erkennung der Module kannst du getrennt auswählen.
 
-HeBri merkt sich lokal, wann ein Modul erstmals erkannt wurde, bis die App-Daten gelöscht werden. Der letzte erfasste Fehler und Speicherstatus bleiben für die Sitzung im Arbeitsspeicher. Für einen Anhang erhält die ausgewählte Mail-App Leserechte an einer temporären Kopie. HeBri entfernt diese beim nächsten regulären Start nach 24 Stunden, sofern sie noch im Cache liegt. Exportierte Dateien verwaltest du selbst. Der gewählte Speicherort kann ein Cloud-Dienst sein.
+HealthBridge merkt sich lokal, wann ein Modul erstmals erkannt wurde, bis die App-Daten gelöscht werden. Der letzte erfasste Fehler und Speicherstatus bleiben für die Sitzung im Arbeitsspeicher. Für einen Anhang erhält die ausgewählte Mail-App Leserechte an einer temporären Kopie. HealthBridge entfernt diese beim nächsten regulären Start nach 24 Stunden, sofern sie noch im Cache liegt. Exportierte Dateien verwaltest du selbst. Der gewählte Speicherort kann ein Cloud-Dienst sein.
 
-Du entscheidest, ob du eine Nachricht an app.healthbridge@gmail.com sendest. Die Mail-App erhält den Entwurf beim Öffnen und kann ihn synchronisieren. Das GitHub-Formular ist öffentlich. GitHub erhält beim Öffnen Verbindungsdaten und lädt Dateien schon beim Anhängen hoch. Verwende dort nur die Kurzfassung und erfundene Beispiele. HeBri sendet keinen Bericht automatisch. Du kannst beide Kontaktwege ohne Datei nutzen.
+Du entscheidest, ob du eine Nachricht an app.healthbridge@gmail.com sendest. Die Mail-App erhält den Entwurf beim Öffnen und kann ihn synchronisieren. Das GitHub-Formular ist öffentlich. GitHub erhält beim Öffnen Verbindungsdaten und lädt Dateien schon beim Anhängen hoch. Verwende dort nur die Kurzfassung und erfundene Beispiele. HealthBridge sendet keinen Bericht automatisch. Du kannst beide Kontaktwege ohne Datei nutzen.
 
 ## 6. Kontakt, Löschung und Rechte
 

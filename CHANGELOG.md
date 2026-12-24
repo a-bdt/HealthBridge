@@ -4,9 +4,15 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 74)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 75)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 75 · Internal testing
+
+[Release notes in German](RELEASE-NOTES-Build75.md)
+
+The app header now uses the seasonal logo. From 23 to 26 December, a tilted hat sits over the final letters of HealthBridge. From Good Friday through Easter Monday, the bunny hops twice and stays visible. The fireworks play twice on New Year's Eve and New Year's Day. Each daily sequence of two hops or two fireworks displays lasts 3.4 seconds. Contact labels and privacy notices were reviewed in German and English. Privacy policy 1.14 describes local storage of the last seasonal display date.
 
 ## v0.8.0 DEV1 · Build 74 · Internal testing
 
