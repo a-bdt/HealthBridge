@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.14 · 24 December 2026 · HealthBridge v0.8.0 DEV1 from Build 75
+Version 1.15 · 24 December 2026 · HealthBridge v0.8.0 DEV1 from Build 76
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -68,7 +68,7 @@ Product searches transmit search terms or barcodes to Open Food Facts (OFF); ret
 
 HealthBridge remembers the acknowledged privacy policy on this device using its version and a checksum of both language versions. This local setting lets the app show changes at startup. It grants no permissions and is removed when app data is cleared.
 
-HealthBridge remembers the last display date of the seasonal logo on this device to limit the animation to once a day.
+HealthBridge stores the last display date and the version of the seasonal animation on this device. Each version plays at most once per day. An updated animation may play once on the same day as the previous version.
 
 HealthBridge stores settings (including the ID of the last selected module for the next launch), AI return-session information and an import journal locally. Temporary files may be created for photo and PDF sharing. Automatic Android app backup is disabled; this does not guarantee exclusion of every device-specific transfer mechanism. Network requests are designed to use encrypted connections. Device protection and the security of deliberately selected external services also matter.
 
