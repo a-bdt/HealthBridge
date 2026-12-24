@@ -4,9 +4,15 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 76)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 77)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 77 · Internal testing
+
+[Release notes in German](RELEASE-NOTES-Build77.md)
+
+Christmas, Easter and New Year animations can replay when the app returns to the foreground at least three hours after the last animation started. The interval continues across midnight. Privacy policy 1.16 describes the single timestamp stored locally.
 
 ## v0.8.0 DEV1 · Build 76 · Internal testing
 

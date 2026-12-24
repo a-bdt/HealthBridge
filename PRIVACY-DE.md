@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.15 · 24.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 76
+Version 1.16 · 24.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 77
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -68,7 +68,7 @@ Bei der Produktsuche werden Suchbegriffe oder Barcodes an Open Food Facts (OFF) 
 
 Auf diesem Gerät merkt sich HealthBridge die bestätigte Fassung der Datenschutzerklärung anhand ihrer Version und einer Prüfsumme über beide Sprachfassungen. Diese lokale Einstellung dient dazu, Änderungen beim Start anzuzeigen. Sie erteilt keine Berechtigung und wird beim Löschen der App-Daten entfernt.
 
-HealthBridge merkt sich auf diesem Gerät das letzte Anzeigedatum und die Version der saisonalen Animation. So läuft dieselbe Animation höchstens einmal täglich. Nach einer Änderung der Animation kann die neue Fassung am selben Tag einmal erscheinen.
+HealthBridge speichert auf diesem Gerät den Zeitpunkt des letzten Starts einer saisonalen Animation. Beim erneuten Öffnen kann sie nach mindestens drei Stunden wieder laufen. Jeder neue Start überschreibt den vorherigen Zeitpunkt.
 
 HealthBridge speichert Einstellungen (einschließlich der Kennung des zuletzt gewählten Moduls für den nächsten Start), Informationen zur KI-Rückkehr und ein Importjournal lokal. Für die Foto- und PDF-Übergabe können temporäre Dateien entstehen. Das automatische Android-App-Backup ist deaktiviert; dies ist keine Garantie gegen sämtliche gerätespezifischen Übertragungsverfahren. Netzwerkanfragen sind auf verschlüsselte Verbindungen ausgelegt. Geräteschutz und die Sicherheit bewusst gewählter externer Dienste bleiben ebenfalls wichtig.
 
