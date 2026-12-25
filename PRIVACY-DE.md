@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.16 · 24.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 77
+Version 1.17 · 25.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 78
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -75,6 +75,10 @@ HealthBridge speichert Einstellungen (einschließlich der Kennung des zuletzt ge
 Wenn du eine Portion als Favorit speicherst, hält HealthBridge die Bezeichnung, Bezugsmenge, bekannten Werte, gegebenenfalls den Barcode und die Nutzungsstatistik lokal auf deinem Gerät. Du kannst einzelne Favoriten oder die ganze Liste einschließlich der Nutzungsstatistik löschen. Bereits gespeicherte Health-Connect-Einträge bleiben dabei erhalten.
 
 HealthBridge speichert den Zustand und die Zeitpunkte der internen Testphase sowie gegebenenfalls der Testfreischaltung lokal auf dem Gerät. Die APK enthält die Google-Play-Billing-Bibliothek. Für diese Vorabversion ist kein Play-Kaufprodukt konfiguriert. Kauf und Kaufwiederherstellung über Google Play sind mit diesem Build nicht aktiv.
+
+Unter Datenverwaltung kannst du Health Connect öffnen, um dort den geplanten Export einzurichten oder Daten zu importieren. Zeitplan, Konto und Ordner bestimmst du in Health Connect. Dort gelten die Bedingungen des gewählten Speicheranbieters. HealthBridge liest weder deine Kontenliste noch das Sicherungsziel oder den Erfolg der Übertragung aus. Das Öffnen übergibt keine Sicherungsdatei.
+
+HealthBridge merkt sich lokal, ob du Hinweise zur Übernahme, Einrichtung und halbjährlichen Kontrolle wünschst, sowie deine Bestätigungen, Fälligkeiten, Erinnerungsstufen und den letzten Hinweistag. Für den Einstieg berücksichtigt die App die Neuinstallation und die bisherige Nutzung der Ernährung. Optionale Android-Benachrichtigungen werden auf dem Gerät geplant. Du kannst sie und die einzelnen Erinnerungen in der Datenverwaltung ausschalten. Das ändert keine Einstellungen in Health Connect und löscht keine Sicherungen.
 
 Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. Die JSON-Sicherungsdatei ist nicht durch HealthBridge verschlüsselt. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
 

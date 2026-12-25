@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.16 · 24 December 2026 · HealthBridge v0.8.0 DEV1 from Build 77
+Version 1.17 · 25 December 2026 · HealthBridge v0.8.0 DEV1 from Build 78
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -75,6 +75,10 @@ HealthBridge stores settings (including the ID of the last selected module for t
 If you save a portion as a favorite, HealthBridge stores its name, reference amount, known values, any barcode and usage statistics locally on your device. You can delete individual favorites or clear the entire list, including its usage statistics. This does not delete any existing Health Connect records.
 
 HealthBridge stores the status and timestamps of the internal trial and, where applicable, the test unlock locally on your device. The APK includes the Google Play Billing library. No Play purchase product is configured for this preview. Google Play purchases and purchase restoration are inactive in this build.
+
+In Data management you can open Health Connect to set up scheduled exports or import data. You select the schedule, account and folder in Health Connect. Your chosen provider’s terms apply. HealthBridge does not read your account list, backup destination or transfer result. Opening the settings does not send a backup file.
+
+HealthBridge stores reminder preferences for transfer, setup and six-month checks locally, along with your confirmations, due dates, reminder stages and the last reminder date. It considers whether this is a new installation and whether the nutrition feature has been used. Optional Android notifications are scheduled on this device. You can turn off notifications and individual reminders in Data management. This does not change Health Connect settings or delete backups.
 
 Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
 
