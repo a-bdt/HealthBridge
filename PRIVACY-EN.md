@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.18 · 26 December 2026 · HealthBridge v0.8.0 DEV1 from Build 79
+Version 1.19 · 27 December 2026 · HealthBridge v0.8.0 DEV1 from Build 80
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -80,9 +80,13 @@ In Data management you can open Health Connect to set up scheduled exports or im
 
 HealthBridge stores reminder preferences for transfer, setup and six-month checks locally, along with your confirmations, due dates, reminder stages and the last reminder date. It considers whether this is a new installation and whether the nutrition feature has been used. Optional Android notifications are scheduled on this device. You can turn off notifications and individual reminders in Data management. This does not change Health Connect settings or delete backups.
 
-Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. HealthBridge encrypts new JSON backups on your device with your password before sending the file to your chosen storage provider. The provider can see the file name. HealthBridge does not retain your password or offer a password reset. You need the password to restore the file. Older unencrypted backups remain readable. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
+The encrypted HealthBridge file contains meal favorites with portion and nutrient details, available practice favorites and addresses, language, appearance and preferred AI app. Meals and drinks recorded by HealthBridge in Health Connect are included only if you opt in. Calendar events, permissions, purchase rights, drafts and login credentials are excluded. You choose the destination. A cloud provider receives the encrypted file and sees its name. Its privacy policy applies. HealthBridge runs no backup server. You need your password to restore encrypted files. Older unencrypted files are still readable and require special protection.
 
-After exporting, HealthBridge reads the selected file again to compare its contents. Before restoring, it checks record identifiers against its own Health Connect entries. After writing, it checks which identifiers are present. An existing identifier is skipped even if the corresponding values have changed. Appointments, favorites, drafts and settings are excluded from this backup.
+Optional automatic backup requires ongoing read and write access to a folder you choose. Select a private folder. HealthBridge stores the folder reference, schedule, scope, network preference and latest attempt status locally. It encrypts the backup password on this device using an Android Keystore key. Including nutrition history requires background read access. The Wi-Fi option governs when HealthBridge starts. Cloud apps may sync later over mobile data. Reading a file back does not verify cloud synchronization.
+
+All files are kept by default. Only if you select five versions does HealthBridge track file references and checksums to remove older unchanged automatic backups from this setup after successfully reading back a new file. Disabling automatic backup stops the schedule and clears its local configuration. Backup files remain.
+
+You see a preview before restoring. Existing favorites are kept. New practice favorites are stored locally. Replacing settings is optional. HealthBridge compares nutrition record IDs. Matching IDs are skipped even when values differ. Different IDs may result in duplicates.
 
 The price preview in Build 56 displays locally stored amounts. It sends no payment data and cannot initiate purchases.
 

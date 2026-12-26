@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.18 · 26.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 79
+Version 1.19 · 27.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 80
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -80,9 +80,13 @@ Unter Datenverwaltung kannst du Health Connect öffnen, um dort den geplanten Ex
 
 HealthBridge merkt sich lokal, ob du Hinweise zur Übernahme, Einrichtung und halbjährlichen Kontrolle wünschst, sowie deine Bestätigungen, Fälligkeiten, Erinnerungsstufen und den letzten Hinweistag. Für den Einstieg berücksichtigt die App die Neuinstallation und die bisherige Nutzung der Ernährung. Optionale Android-Benachrichtigungen werden auf dem Gerät geplant. Du kannst sie und die einzelnen Erinnerungen in der Datenverwaltung ausschalten. Das ändert keine Einstellungen in Health Connect und löscht keine Sicherungen.
 
-Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. HealthBridge verschlüsselt neue JSON-Sicherungen auf deinem Gerät mit deinem Passwort, bevor die Datei an den gewählten Speicheranbieter geht. Der Anbieter sieht den Dateinamen. HealthBridge speichert dein Passwort nicht dauerhaft und kann es nicht zurücksetzen. Ohne Passwort ist die Wiederherstellung nicht möglich. Ältere unverschlüsselte Sicherungen bleiben lesbar. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
+Die verschlüsselte HealthBridge-Datei enthält Mahlzeitenfavoriten mit Portions- und Nährwertangaben, verfügbare Praxisfavoriten samt Adresse, Sprache, Darstellung und die bevorzugte KI-App. Nur wenn du es auswählst, kommen die von HealthBridge in Health Connect gespeicherten Mahlzeiten und Getränke hinzu. Kalendertermine, Berechtigungen, Kaufrechte, Entwürfe und Zugangsdaten sind ausgenommen. Du wählst das Speicherziel. Bei Cloud-Speichern erhält der Anbieter die verschlüsselte Datei und sieht den Dateinamen. Es gelten seine Datenschutzbedingungen. HealthBridge betreibt keinen Sicherungsserver. Ohne Passwort ist die Wiederherstellung verschlüsselter Dateien nicht möglich. Ältere unverschlüsselte Dateien bleiben lesbar und müssen besonders geschützt werden.
 
-Nach dem Export liest HealthBridge die gewählte Datei zum Vergleich noch einmal ein. Vor der Wiederherstellung vergleicht die App die Kennungen mit eigenen Einträgen in Health Connect. Nach dem Schreiben prüft sie, welche Kennungen vorhanden sind. Eine bereits vorhandene Kennung wird übersprungen, auch wenn sich die zugehörigen Werte geändert haben. Termine, Favoriten, Entwürfe und Einstellungen gehören nicht zu dieser Sicherung.
+Für die freiwillige automatische Sicherung erteilst du dauerhaften Lese- und Schreibzugriff auf einen selbst gewählten Ordner. Wähle einen privaten Ordner. HealthBridge speichert lokal den Ordnerverweis, den Zeitplan, den Umfang, die Netzvorgabe, das Ergebnis des letzten Versuchs sowie das Sicherungspasswort. Das Passwort verschlüsselt HealthBridge mit einem Schlüssel aus dem Android Keystore. Für das zusätzliche Ernährungsprotokoll ist Lesezugriff im Hintergrund nötig. Die WLAN-Vorgabe betrifft den Start durch HealthBridge. Eine Cloud-App kann später auch über mobile Daten übertragen. Das Rücklesen der Datei bestätigt keine Cloud-Synchronisierung.
+
+Standardmäßig bleiben alle Dateien erhalten. Nur wenn du die Aufbewahrung auf fünf Stände begrenzt, merkt sich HealthBridge Dateiverweise und Prüfsummen und kann ältere unveränderte automatische Sicherungen dieser Einrichtung nach erfolgreichem Rücklesen einer neuen Datei löschen. Deaktivieren beendet den Zeitplan und entfernt die lokalen Automatikdaten. Die Sicherungsdateien bleiben erhalten.
+
+Vor der Übernahme siehst du eine Vorschau. Vorhandene Favoriten bleiben erhalten. Neue Praxisfavoriten werden lokal gespeichert. Das Ersetzen der Einstellungen ist freiwillig. HealthBridge vergleicht Ernährungseinträge anhand ihrer Kennungen. Gleiche Kennungen werden übersprungen, auch bei abweichenden Werten. Unterschiedliche Kennungen können zu Doppelungen führen.
 
 Die Preisvorschau in Build 56 zeigt lokal hinterlegte Beträge. Sie übermittelt keine Zahlungsdaten und löst keinen Kauf aus.
 
