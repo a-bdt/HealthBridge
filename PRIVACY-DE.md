@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.17 · 25.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 78
+Version 1.18 · 26.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 79
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -80,7 +80,7 @@ Unter Datenverwaltung kannst du Health Connect öffnen, um dort den geplanten Ex
 
 HealthBridge merkt sich lokal, ob du Hinweise zur Übernahme, Einrichtung und halbjährlichen Kontrolle wünschst, sowie deine Bestätigungen, Fälligkeiten, Erinnerungsstufen und den letzten Hinweistag. Für den Einstieg berücksichtigt die App die Neuinstallation und die bisherige Nutzung der Ernährung. Optionale Android-Benachrichtigungen werden auf dem Gerät geplant. Du kannst sie und die einzelnen Erinnerungen in der Datenverwaltung ausschalten. Das ändert keine Einstellungen in Health Connect und löscht keine Sicherungen.
 
-Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. Die JSON-Sicherungsdatei ist nicht durch HealthBridge verschlüsselt. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
+Mit der Sicherungsfunktion kannst du eine Sicherung der von HealthBridge erzeugten Ernährungs- und Flüssigkeitsdatensätze erstellen und diese wiederherstellen. Die Sicherungsdatei kann Gesundheitsdaten enthalten. Du bestimmst das Speicherziel; bei Auswahl eines externen Speicheranbieters gelten dessen Datenschutzbedingungen. HealthBridge verschlüsselt neue JSON-Sicherungen auf deinem Gerät mit deinem Passwort, bevor die Datei an den gewählten Speicheranbieter geht. Der Anbieter sieht den Dateinamen. HealthBridge speichert dein Passwort nicht dauerhaft und kann es nicht zurücksetzen. Ohne Passwort ist die Wiederherstellung nicht möglich. Ältere unverschlüsselte Sicherungen bleiben lesbar. Schütze die Datei vor fremdem Zugriff und lösche sie selbst, wenn du sie nicht mehr benötigst. HealthBridge betreibt keinen eigenen Sicherungsserver. Die Wiederherstellung ist auf eigene Einträge ausgelegt und prüft das Dateiformat und Duplikate.
 
 Nach dem Export liest HealthBridge die gewählte Datei zum Vergleich noch einmal ein. Vor der Wiederherstellung vergleicht die App die Kennungen mit eigenen Einträgen in Health Connect. Nach dem Schreiben prüft sie, welche Kennungen vorhanden sind. Eine bereits vorhandene Kennung wird übersprungen, auch wenn sich die zugehörigen Werte geändert haben. Termine, Favoriten, Entwürfe und Einstellungen gehören nicht zu dieser Sicherung.
 

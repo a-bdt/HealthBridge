@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.17 · 25 December 2026 · HealthBridge v0.8.0 DEV1 from Build 78
+Version 1.18 · 26 December 2026 · HealthBridge v0.8.0 DEV1 from Build 79
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -80,7 +80,7 @@ In Data management you can open Health Connect to set up scheduled exports or im
 
 HealthBridge stores reminder preferences for transfer, setup and six-month checks locally, along with your confirmations, due dates, reminder stages and the last reminder date. It considers whether this is a new installation and whether the nutrition feature has been used. Optional Android notifications are scheduled on this device. You can turn off notifications and individual reminders in Data management. This does not change Health Connect settings or delete backups.
 
-Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. The JSON backup file is not encrypted by HealthBridge. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
+Using the backup function, you can back up nutrition and hydration records created by HealthBridge and restore them. The backup file may contain health data. You choose the storage destination; if you select an external storage provider, its privacy policy applies. HealthBridge encrypts new JSON backups on your device with your password before sending the file to your chosen storage provider. The provider can see the file name. HealthBridge does not retain your password or offer a password reset. You need the password to restore the file. Older unencrypted backups remain readable. Protect the file against unauthorised access and delete it yourself when no longer needed. HealthBridge does not operate its own backup server. Restoration is designed to be limited to its own records and checks the file format and duplicates.
 
 After exporting, HealthBridge reads the selected file again to compare its contents. Before restoring, it checks record identifiers against its own Health Connect entries. After writing, it checks which identifiers are present. An existing identifier is skipped even if the corresponding values have changed. Appointments, favorites, drafts and settings are excluded from this backup.
 
