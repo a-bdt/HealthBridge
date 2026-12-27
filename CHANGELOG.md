@@ -4,9 +4,15 @@
 
 HealthBridge starts with a practical problem. Nutrition data can come from a food database, an AI assistant or a label you read yourself. It should still be possible to review it in one place and save it to Health Connect for use in compatible apps, including OpenVitals where the relevant data types and permissions are supported.
 
-This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 81)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
+This is the history of the internal Android builds through **v0.8.0 DEV1 (Build 83)**. The entries describe development builds and selected device checks. Public Android downloads are not available at this stage.
 
 <a href="assets/healthbridge-onboarding-steps-en.webp"><img src="assets/healthbridge-onboarding-steps-en.webp" alt="Four HealthBridge introduction screens in order: nutrition, activity and sleep; meals for Health Connect; three ways to log a meal; review and save." width="780"></a>
+
+## v0.8.0 DEV1 · Build 83 · Internal testing
+
+[Release notes in German](RELEASE-NOTES-Build83.md)
+
+Internal test build. HealthBridge combines the visible instructions and photo in a single PNG for meals, meal corrections and health appointments. Requests ask AI apps to group open questions, offer choices when possible and clarify actual drink volume or ambiguous appointment dates.
 
 ## v0.8.0 DEV1 · Build 81 · Internal testing
 

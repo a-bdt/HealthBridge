@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.20 · 27 December 2026 · HealthBridge v0.8.0 DEV1 from Build 81
+Version 1.22 · 27 December 2026 · HealthBridge v0.8.0 DEV1 from Build 83
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -42,19 +42,19 @@ On request, internal FHIR diagnostics read HealthBridge’s own practice data ag
 
 AI capture is optional. When preparing a request, HealthBridge checks on the device which directly supported apps can receive the required format. Choose a recipient in the AI app field. “View request” shows the instructions. “Apply” confirms the selection. Only the handoff button starts sharing. A preferred app can be remembered locally. Clear the checkbox and apply the selection to delete this preference.
 
-**Other app …** At your request, HealthBridge asks Android which apps can receive text or PDFs. The list shows app and package names and may include non-AI apps. HealthBridge does not save the list or send it to a server. Back returns to the preview without sharing. Tapping a recipient sends the request. Photos and corrections are shared as PDFs with temporary read access, other requests as text. Check the recipient and its privacy notice first. It may process, store and share the content, including health data, under its own terms. This selection is not saved as a preferred app. A compatible response is not guaranteed.
+**Other app …** At your request, HealthBridge asks Android which apps can receive PNG images, text or PDFs. The list shows app and package names and may include non-AI apps. HealthBridge does not save the list or send it to a server. Back returns to the preview without sharing. Tapping a recipient sends the request. Photo requests use PNG, corrections without photos use PDF and other requests use text. Check the recipient and its privacy notice first. It may process, store and share the content, including health data, under its own terms. This selection is not saved as a preferred app. A compatible response is not guaranteed.
 
-HealthBridge creates a PDF locally with instructions, a random request ID and, if selected, a photo. When you create an entry without a photo and the selected app cannot receive PDFs, HealthBridge can send text instead. The external app receives temporary read access to the PDF.
+For meals, corrections and health appointments with a photo, HealthBridge creates a PNG locally. The complete request including a random ID is visible above the photo. People or details in the background may be identifiable. Review the photo and instructions before sharing. Without a photo, the selected AI app receives a PDF or, for new entries depending on the recipient, text. The recipient gets temporary read access to shared files.
 
-**AI capture for health appointments.** The request includes today's date and a random request ID. For photos of appointments, meals and meal corrections, the selected app gets temporary read access to a single PDF containing the instructions on page 1 and the photo on page 2. Review the content before sending.
+**AI capture for health appointments.** The request includes today's date and a random request ID. Cover personal details on the slip before taking the photo.
 
 The response may include visits, marked weekdays, practice address and phone, and preparation details. During an active appointment request (up to five minutes), you can share JSON text or a file, choose a file or tap Paste AI response to read the clipboard. For appointment requests HealthBridge reads the clipboard only when you tap that control. Copied content may remain on the clipboard. HealthBridge checks the ID and format locally and opens a draft. Calendar approval is separate.
 
-For an **AI correction**, the PDF can also include the existing meal description, known nutrition or hydration totals and your requested changes. You can include a photo here as well. Check the details before sharing. The provider may process and store this information off your device, including outside the EEA. Check its privacy information and deletion options.
+For an **AI correction**, the request can also include the existing meal description, known nutrition or hydration totals and your requested changes. You can include a photo here as well. Check the details before sharing. The provider may process and store this information off your device, including outside the EEA. Check its privacy information and deletion options.
 
 Share the JSON response file with HealthBridge or select it yourself. HealthBridge checks the request ID, format and nutrition values locally. Review the preview. Data is written to Health Connect only after you confirm. For corrections, you can compare existing and proposed details.
 
-Requests remain valid for up to 15 minutes. A detected device lock, process restart, cancellation or successful import into the preview may end a request earlier. HealthBridge attempts to delete its temporary photos and PDFs and revoke read permissions. Interrupted work may leave files until the next cleanup. Failed cleanup attempts are recorded locally for retry. Original photos, your downloads, external copies and chats are unaffected. Manage them separately on your device and with the provider.
+Requests remain valid for up to 15 minutes. A detected device lock, process restart, cancellation or successful import into the preview may end a request earlier. HealthBridge attempts to delete its temporary photos, PNGs and PDFs and revoke read permissions. Interrupted work may leave files until the next cleanup. Failed cleanup attempts are recorded locally for retry. Original photos, your downloads, external copies and chats are unaffected. Manage them separately on your device and with the provider.
 
 Photos and automatic clipboard import are separate optional features, initially disabled. Change them in settings. Photo acknowledgement is stored locally with its status, date and version. During an active capture, you can manually import a matching clipboard response. Automatic checks are limited to active text requests with the option enabled. For a correction you can also paste the response yourself.
 
