@@ -1,6 +1,6 @@
 # HealthBridge – Datenschutzerklärung
 
-Version 1.19 · 27.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 80
+Version 1.20 · 27.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 81
 
 [Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
@@ -45,6 +45,10 @@ Die KI-Erfassung ist freiwillig. HealthBridge prüft beim Vorbereiten des Auftra
 **Andere App …** Auf deinen Wunsch fragt HealthBridge bei Android ab, welche Apps Text oder PDF empfangen können. Die Auswahl zeigt App- und Paketnamen. Auch Apps ohne KI können erscheinen. HealthBridge speichert die Liste nicht und sendet sie an keinen Server. Zurück führt ohne Übergabe zur Vorschau. Erst das Antippen eines Empfängers übergibt den Auftrag. Fotos und Korrekturen werden als PDF mit vorübergehendem Lesezugriff übergeben, sonst wird Text geteilt. Prüfe den Empfänger und seine Datenschutzhinweise vor dem Antippen. Er kann die Inhalte einschließlich Gesundheitsdaten nach seinen eigenen Bedingungen verarbeiten, speichern und weitergeben. Diese Auswahl wird nicht als bevorzugte App gespeichert. Eine passende Rückgabe ist nicht gewährleistet.
 
 HealthBridge erstellt lokal eine PDF mit Anweisung, zufälliger Auftragskennung und gegebenenfalls einem von dir ausgewählten Foto. Bei einer neuen Erfassung ohne Foto kann die Übergabe als Text erfolgen, wenn die gewählte App keine PDF empfangen kann. Die externe App erhält für die PDF einen vorübergehenden Lesezugriff.
+
+**KI-Erfassung von Gesundheitsterminen.** Der Auftrag enthält das heutige Datum und eine zufällige Auftragskennung. Bei Fotoaufträgen für Gesundheitstermine, Mahlzeiten und Mahlzeitenkorrekturen erhält die gewählte App vorübergehend Lesezugriff auf eine PDF mit dem Auftrag auf Seite 1 und dem Foto auf Seite 2. Prüfe vor dem Senden, welche Angaben sichtbar sind.
+
+Die Antwort kann Termine, markierte Wochentage, Praxisanschrift, Praxistelefon und Vorbereitungshinweise enthalten. Innerhalb des offenen Terminauftrags (höchstens fünf Minuten) kannst du den JSON-Text oder die Datei teilen, eine Datei auswählen oder über „KI-Antwort einfügen“ den Inhalt der Zwischenablage lesen lassen. Bei Terminaufträgen liest HealthBridge die Zwischenablage nur auf deinen ausdrücklichen Tastendruck. Kopierte Inhalte können in der Zwischenablage verbleiben. HealthBridge prüft Kennung und Format lokal. Die Übernahme öffnet einen Entwurf. Die Kalenderfreigabe erfolgt gesondert.
 
 Bei einer **KI-Korrektur** kann die PDF zusätzlich die bisherige Beschreibung der Mahlzeit, bekannte Nährwert- oder Flüssigkeitsgesamtwerte und deine Änderungsanweisung enthalten. Du kannst auch hier ein Foto hinzufügen. Prüfe, welche Angaben du teilen möchtest. Der Anbieter kann die übergebenen Inhalte außerhalb deines Geräts und gegebenenfalls außerhalb des EWR verarbeiten und speichern. Beachte seine Datenschutzhinweise und Löschmöglichkeiten.
 

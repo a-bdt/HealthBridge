@@ -1,6 +1,6 @@
 # HealthBridge – Privacy policy
 
-Version 1.19 · 27 December 2026 · HealthBridge v0.8.0 DEV1 from Build 80
+Version 1.20 · 27 December 2026 · HealthBridge v0.8.0 DEV1 from Build 81
 
 [For Build 32 R4 see version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-EN.md)
 
@@ -45,6 +45,10 @@ AI capture is optional. When preparing a request, HealthBridge checks on the dev
 **Other app …** At your request, HealthBridge asks Android which apps can receive text or PDFs. The list shows app and package names and may include non-AI apps. HealthBridge does not save the list or send it to a server. Back returns to the preview without sharing. Tapping a recipient sends the request. Photos and corrections are shared as PDFs with temporary read access, other requests as text. Check the recipient and its privacy notice first. It may process, store and share the content, including health data, under its own terms. This selection is not saved as a preferred app. A compatible response is not guaranteed.
 
 HealthBridge creates a PDF locally with instructions, a random request ID and, if selected, a photo. When you create an entry without a photo and the selected app cannot receive PDFs, HealthBridge can send text instead. The external app receives temporary read access to the PDF.
+
+**AI capture for health appointments.** The request includes today's date and a random request ID. For photos of appointments, meals and meal corrections, the selected app gets temporary read access to a single PDF containing the instructions on page 1 and the photo on page 2. Review the content before sending.
+
+The response may include visits, marked weekdays, practice address and phone, and preparation details. During an active appointment request (up to five minutes), you can share JSON text or a file, choose a file or tap Paste AI response to read the clipboard. For appointment requests HealthBridge reads the clipboard only when you tap that control. Copied content may remain on the clipboard. HealthBridge checks the ID and format locally and opens a draft. Calendar approval is separate.
 
 For an **AI correction**, the PDF can also include the existing meal description, known nutrition or hydration totals and your requested changes. You can include a photo here as well. Check the details before sharing. The provider may process and store this information off your device, including outside the EEA. Check its privacy information and deletion options.
 
