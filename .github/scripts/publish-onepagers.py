@@ -107,9 +107,10 @@ def main():
         print(f'{path.name} -> {args.project}/{name}')
     if args.check:
         return
+    force_upload = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
     changed = {
         name: data for name, data in files.items()
-        if live_digest(args.project, name) != hashlib.sha256(data).digest()
+        if force_upload or live_digest(args.project, name) != hashlib.sha256(data).digest()
     }
     if changed:
         upload(args.project, changed)
