@@ -86,9 +86,6 @@ def upload(project, changed):
         ftp.login(username, password)
         ftp.prot_p()
         ftp.cwd('/')
-        ftp.voidcmd('TYPE I')
-        if 'index.html' in ftp.nlst():
-            raise RuntimeError('Use the separate Hetzner user scoped to the project folder.')
         for name, data in changed.items():
             temporary = f'.abdt-upload-{uuid.uuid4().hex}'
             ftp.storbinary(f'STOR {temporary}', io.BytesIO(data))
