@@ -938,7 +938,7 @@ class MainActivity : ComponentActivity() {
             }.isAllCaps = false
         }
         section(tr("Direkter Kontakt", "Direct contact"))
-        link("app.healthbridge@gmail.com", "mailto:app.healthbridge@gmail.com")
+        link("info@abdt.eu", "mailto:info@abdt.eu")
         link(instagramHandle, instagramUrl)
         section(tr("Feedback & Community", "Feedback & community"))
         content.addView(TextView(this).apply {
