@@ -22,7 +22,7 @@ Record a meal for Health Connect or turn a treatment plan into calendar events. 
 
 [Development history](CHANGELOG.md) · [Privacy in English](PRIVACY-EN.md) · [Datenschutz](PRIVACY-DE.md)
 
-Interested in testing? [Tell us which workflow you would try](mailto:app.healthbridge@gmail.com). Please use fictional examples and keep personal health information out of email and GitHub issues. There is no public APK yet.
+Interested in testing? [Tell us which workflow you would try](mailto:info@abdt.eu). Please use fictional examples and keep personal health information out of email and GitHub issues. There is no public APK yet.
 
 ## Project overview
 
@@ -125,7 +125,7 @@ We welcome your interest, suggestions and constructive feedback.
 
 - GitHub: [ABDT](https://github.com/a-bdt)
 - Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
-- Email: [app.healthbridge@gmail.com](mailto:app.healthbridge@gmail.com)
+- Email: [info@abdt.eu](mailto:info@abdt.eu)
 - [Impressum / Legal notice](IMPRESSUM.md)
 - [Datenschutzerklärung (DE)](PRIVACY-DE.md) / [Privacy policy (EN)](PRIVACY-EN.md)
 

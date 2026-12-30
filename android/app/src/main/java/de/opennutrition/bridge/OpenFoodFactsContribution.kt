@@ -80,7 +80,7 @@ internal object OpenFoodFactsContribution {
             readTimeout = 20_000
             useCaches = false
             doOutput = true
-            setRequestProperty("User-Agent", "HealthBridge/${BuildConfig.VERSION_NAME} (app.healthbridge@gmail.com)")
+            setRequestProperty("User-Agent", "HealthBridge/${BuildConfig.VERSION_NAME} (info@abdt.eu)")
             setRequestProperty("Accept", "application/json")
             setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
         }

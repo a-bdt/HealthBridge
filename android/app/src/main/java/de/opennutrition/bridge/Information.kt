@@ -15,7 +15,7 @@ internal fun legalText(german: Boolean): String = """
     02977 Hoyerswerda
     ${if (german) "Deutschland" else "Germany"}
 
-    app.healthbridge@gmail.com
+    info@abdt.eu
     +49 151 61440619
 """.trimIndent()
 
@@ -30,7 +30,7 @@ internal fun privacyText(german: Boolean): String = if (german) """
 
     Der Barcode-Scanner verarbeitet Kamerabilder im Arbeitsspeicher auf deinem Gerät. Nach einem Scan wird der erkannte Barcode für die Produktsuche an Open Food Facts gesendet. Bei der KI-Erfassung teilt HealthBridge die Importanweisung und, wenn du ein Foto auswählst und die Weitergabe bestätigst, dieses Foto mit der gewählten App. Der KI-Anbieter kann das Foto außerhalb deines Geräts verarbeiten. HealthBridge bereitet das Foto vorübergehend lokal vor und schreibt deine Mahlzeit erst nach deiner Bestätigung in Health Connect.
 
-    Datenschutzkontakt: app.healthbridge@gmail.com
+    Datenschutzkontakt: info@abdt.eu
 """.trimIndent() else """
     Internal draft
 
@@ -42,7 +42,7 @@ internal fun privacyText(german: Boolean): String = if (german) """
 
     The barcode scanner processes camera frames in memory on your device. After a scan, the detected barcode is sent to Open Food Facts for product lookup. HealthBridge shares the import instructions with the AI app you choose. If you select a photo and confirm sharing, it shares that photo too. The AI provider may process the photo off your device. HealthBridge prepares the photo locally for temporary use and saves the meal to Health Connect after you confirm.
 
-    Privacy contact: app.healthbridge@gmail.com
+    Privacy contact: info@abdt.eu
 """.trimIndent()
 
 internal fun disclaimerText(german: Boolean): String = if (german) """

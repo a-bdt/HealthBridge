@@ -124,7 +124,7 @@ internal object OpenFoodFacts {
             instanceFollowRedirects = false
             connectTimeout = 8_000
             readTimeout = 12_000
-            setRequestProperty("User-Agent", "HealthBridge/${BuildConfig.VERSION_NAME} (app.healthbridge@gmail.com)")
+            setRequestProperty("User-Agent", "HealthBridge/${BuildConfig.VERSION_NAME} (info@abdt.eu)")
             setRequestProperty("Accept", accept)
         }
 

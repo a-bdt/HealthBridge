@@ -8,5 +8,5 @@ Albert-Einstein-Straße 47
 02977 Hoyerswerda  
 Deutschland / Germany
 
-E-Mail / Email: [app.healthbridge@gmail.com](mailto:app.healthbridge@gmail.com)  
+E-Mail / Email: [info@abdt.eu](mailto:info@abdt.eu)  
 Telefon / Phone: +49 151 61440619
