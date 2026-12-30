@@ -35,24 +35,31 @@ class HetznerFTPS(ftplib.FTP_TLS):
 
 def release_pdfs(documents, project):
     name = re.escape(PROJECTS[project])
-    pattern = re.compile(rf'{name}_v(\d+(?:\.\d+)*)_(DE|EN)\.pdf', re.IGNORECASE)
+    pattern = re.compile(rf'{name}_v(\d+(?:\.\d+)*)_(DE|EN)(_getaggt)?\.pdf', re.IGNORECASE)
     chosen = {}
     for path in sorted(documents.iterdir()):
         match = pattern.fullmatch(path.name)
         if not path.is_file() or path.is_symlink() or not match:
             continue
-        release, language = match.groups()
+        release, language, tagged = match.groups()
+        key = (language.lower(), bool(tagged))
         version = tuple(int(part) for part in release.split('.'))
         while len(version) > 1 and version[-1] == 0:
             version = version[:-1]
-        previous = chosen.get(language.upper())
+        previous = chosen.get(key)
         if previous is not None and version == previous[0]:
-            raise ValueError(f'Two files specify the same {language} version.')
+            raise ValueError(f'Two files specify the same {language} version and format.')
         if previous is None or version > previous[0]:
-            chosen[language.upper()] = (version, path)
-    if set(chosen) != {'DE', 'EN'}:
+            chosen[key] = (version, path)
+    if not {('de', False), ('en', False)} <= chosen.keys():
         raise ValueError(f'Provide one German and one English release PDF for {project}.')
-    return {f'onepager-{language.lower()}.pdf': entry[1] for language, entry in sorted(chosen.items())}
+    for (language, tagged), (version, path) in sorted(chosen.items()):
+        if tagged and version != chosen[(language, False)][0]:
+            print(f'Notice: {path.name} and the current original have different versions.', file=sys.stderr)
+    return {
+        f'onepager-{language}{"-getaggt" if tagged else ""}.pdf': path
+        for (language, tagged), (_, path) in sorted(chosen.items())
+    }
 
 
 def pdf_bytes(path):
@@ -107,15 +114,14 @@ def main():
         print(f'{path.name} -> {args.project}/{name}')
     if args.check:
         return
-    force_upload = os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
     changed = {
         name: data for name, data in files.items()
-        if force_upload or live_digest(args.project, name) != hashlib.sha256(data).digest()
+        if live_digest(args.project, name) != hashlib.sha256(data).digest()
     }
     if changed:
         upload(args.project, changed)
     else:
-        print('Both public PDFs already match the repository.')
+        print('All public PDFs already match the repository.')
 
 
 if __name__ == '__main__':
