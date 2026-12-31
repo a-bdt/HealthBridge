@@ -26,7 +26,7 @@ Interested in testing? [Tell us which workflow you would try](mailto:info@abdt.e
 
 ## Project overview
 
-[HealthBridge OnePager (English, PDF)](docs/HealthBridge_ORG-005_OnePager_v1.2.2_EN.pdf) — vision, mission and modular capture architecture.
+[HealthBridge OnePager (English, PDF)](https://abdt.eu/healthbridge/onepager-en.pdf) — vision, mission and modular capture architecture.
 
 ## Our Vision
 
