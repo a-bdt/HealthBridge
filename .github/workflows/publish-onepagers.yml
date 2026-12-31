@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/HealthBridge_ORG-005_OnePager_*.pdf'
+      - 'docs/HealthBridge_OnePager_*.pdf'
       - '.github/workflows/publish-onepagers.yml'
       - '.github/scripts/publish-onepagers.py'
   workflow_dispatch:

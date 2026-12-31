@@ -15,7 +15,7 @@ from pathlib import Path
 HOST = 'www680.your-server.de'
 PUBLIC_ORIGIN = 'https://abdt.eu'
 PROJECTS = {
-    'healthbridge': 'HealthBridge_ORG-005_OnePager',
+    'healthbridge': 'HealthBridge_OnePager',
     'uplaivel': 'uplAIvel_Onepager',
 }
 
