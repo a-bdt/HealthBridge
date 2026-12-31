@@ -123,7 +123,7 @@ Public releases will be announced following appropriate testing and approval.
 
 We welcome your interest, suggestions and constructive feedback.
 
-- GitHub: [ABDT](https://github.com/a-bdt)
+- GitHub: [byabdt](https://github.com/byabdt)
 - Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
 - Email: [info@abdt.eu](mailto:info@abdt.eu)
 - [Impressum / Legal notice](IMPRESSUM.md)

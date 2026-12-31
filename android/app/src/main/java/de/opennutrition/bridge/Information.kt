@@ -146,13 +146,13 @@ internal fun sourceLicenseText(german: Boolean): String = if (german) """
     Eigener Android-Quellcode: GNU Affero General Public License, Version 3 oder neuer.
     Frühere Versionen behalten ihre ursprüngliche Lizenz. Bibliotheken und Marken unterliegen ihren eigenen Bedingungen.
     Scanner: CameraX und ZXing Core (Apache License 2.0).
-    Quellcode, Lizenztexte und weitere Hinweise: https://github.com/a-bdt/HealthBridge
+    Quellcode, Lizenztexte und weitere Hinweise: https://github.com/byabdt/HealthBridge
 """.trimIndent() else """
     Copyright 2026 Andreas Behrendt (abdt)
     Original Android source: GNU Affero General Public License, version 3 or later.
     Earlier versions retain their original license. Libraries and trademarks are subject to their own terms.
     Scanner: CameraX and ZXing Core (Apache License 2.0).
-    Source, license texts and notices: https://github.com/a-bdt/HealthBridge
+    Source, license texts and notices: https://github.com/byabdt/HealthBridge
 """.trimIndent()
 
 internal fun privacySummary(german: Boolean): String = if (german) """
