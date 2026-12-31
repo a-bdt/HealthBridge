@@ -947,7 +947,7 @@ class MainActivity : ComponentActivity() {
                 "Keep health data, credentials and personal information out of public issues.",
             )
         })
-        val repository = "https://github.com/a-bdt/HealthBridge"
+        val repository = "https://github.com/byabdt/HealthBridge"
         link(tr("Problem melden", "Report a problem"), "$repository/issues/new?template=bug_report.yml")
         link(tr("Ideen und Anregungen", "Ideas and suggestions"), "$repository/issues/new?template=feature_request.yml")
         link("GitHub", repository)

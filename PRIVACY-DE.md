@@ -2,9 +2,9 @@
 
 Version 1.22 · 27.12.2026 · HealthBridge v0.8.0 DEV1 ab Build 83
 
-[Für Build 32 R4 gilt Version 1.3](https://github.com/a-bdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
+[Für Build 32 R4 gilt Version 1.3](https://github.com/byabdt/HealthBridge/blob/d9daa46ca548e90a4b5dc6f72a0f537f713d9b94/PRIVACY-DE.md)
 
-[Für Build 31 gilt die Datenschutzerklärung v1.2](https://github.com/a-bdt/HealthBridge/blob/80e75a113be597bd92860a58e070ac54ea06c6f5/PRIVACY-DE.md)
+[Für Build 31 gilt die Datenschutzerklärung v1.2](https://github.com/byabdt/HealthBridge/blob/80e75a113be597bd92860a58e070ac54ea06c6f5/PRIVACY-DE.md)
 
 ## 1. Verantwortlicher und Zweck
 
