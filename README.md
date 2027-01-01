@@ -1,24 +1,18 @@
 <div align="center">
-
-<img src="assets/healthbridge-logo.png" alt="HealthBridge Logo" width="180">
-
-# HealthBridge
-
-**Your health. Your data. Your control.**
-
-*Software by ABDT – Lower Bavaria, Germany.*
-
+  <img src="assets/healthbridge-logo.png" alt="HealthBridge Logo" width="180">
+  <p><strong>Your health. Your data. Your control.</strong><br>
+  <em>Digital tools by abdt</em></p>
 </div>
 
----
-
-## What you can do with HealthBridge
+# What you can do with HealthBridge
 
 **Android · v0.8.0 DEV1 · Build 83 · 27 December 2026 · Internal testing**
 
 Record a meal for Health Connect or turn a treatment plan into calendar events. Both modules let you review the details before saving. External AI is optional.
 
 **Deutsch** · Mit HealthBridge kannst du Mahlzeiten für Health Connect erfassen und Behandlungstermine im Android-Kalender organisieren. Du prüfst die Vorschau und entscheidest, was gespeichert wird. [Was wir auf dem Fold getestet haben](RELEASE-NOTES-Build83.md)
+
+*Digitale Werkzeuge by abdt*
 
 [Development history](CHANGELOG.md) · [Privacy in English](PRIVACY-EN.md) · [Datenschutz](PRIVACY-DE.md)
 
@@ -121,19 +115,13 @@ Public releases will be announced following appropriate testing and approval.
 
 ## Contact and Community
 
-We welcome your interest, suggestions and constructive feedback.
+We welcome your interest, suggestions and constructive feedback. We are based in Lower Bavaria, Germany.
 
 - GitHub: [byabdt](https://github.com/byabdt)
 - Instagram: [@healthbridge.app](https://www.instagram.com/healthbridge.app/)
 - Email: [info@abdt.eu](mailto:info@abdt.eu)
 - [Impressum / Legal notice](IMPRESSUM.md)
 - [Datenschutzerklärung (DE)](PRIVACY-DE.md) / [Privacy policy (EN)](PRIVACY-EN.md)
-
----
-
-**HealthBridge – Software by ABDT**
-
-*Your health. Your data. Your control.*
 
 ## Android source code
 
